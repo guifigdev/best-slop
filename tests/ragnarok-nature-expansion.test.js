@@ -14,7 +14,7 @@ test('32 nature reconstructions are cached immutable finite authored rigs with d
 });
 test('reference anatomy remains identifiable across insect, plant and mammal families',()=>{
  for(const k of ['vitata','deniro','pierre'])assert.equal(spec(k).legs.length,6,k+' has six animated legs');
- assert.equal(spec('fabre').legs.length,10);assert.equal(spec('creamy').wings.length,2);assert.equal(spec('chonchon').wings.length,4);assert.equal(spec('steelchonchon').wings.length,4);
+ assert.equal(spec('fabre').legs.length,0);assert.equal(spec('lunatic').legs.length,0);assert.equal(spec('creamy').wings.length,2);assert.equal(spec('chonchon').wings.length,4);assert.equal(spec('steelchonchon').wings.length,4);
  assert.ok(spec('pupa').height>2);assert.equal(spec('pupa').legs.length,0);assert.equal(spec('flora').legs.length,0);assert.equal(spec('rafflesia').legs.length,0);
  assert.ok(spec('caramel').parts.length>spec('yoyo').parts.length+100,'porcupine carries a real quilled back');assert.ok(spec('bigfoot').height>spec('smokie').height);assert.ok(spec('pecopeco').height>spec('picky').height);
  assert.ok(spec('horn').parts.some(p=>p[2]>1.2),'horned beetle has a long raised frontal horn');assert.ok(spec('lunatic').parts.some(p=>p[1]>1.8),'rabbit has tall ears');

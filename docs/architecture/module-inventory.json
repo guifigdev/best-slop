@@ -2907,8 +2907,8 @@
     },
     {
       "path": "src/ragnarok-nature-expansion-art.js",
-      "bytes": 17325,
-      "lines": 106,
+      "bytes": 18089,
+      "lines": 128,
       "localImports": [
         "shared/ragnarok-nature-expansion.js"
       ],
@@ -3173,8 +3173,8 @@
     },
     {
       "path": "src/ro-body-fragments.js",
-      "bytes": 5731,
-      "lines": 48,
+      "bytes": 6280,
+      "lines": 58,
       "localImports": [
         "shared/ro-monster-properties.js",
         "src/ragnarok-monster-art.js",
@@ -3554,8 +3554,8 @@
     },
     {
       "path": "src/ro-faceted-geometry.js",
-      "bytes": 14858,
-      "lines": 126,
+      "bytes": 15141,
+      "lines": 133,
       "localImports": [
         "src/ro-faceted-surface.js"
       ],
@@ -4020,8 +4020,8 @@
     },
     {
       "path": "src/ro-monster-death.js",
-      "bytes": 3586,
-      "lines": 23,
+      "bytes": 6083,
+      "lines": 84,
       "localImports": [
         "src/ro-native-death-data.js"
       ],
@@ -4030,6 +4030,7 @@
       ],
       "exports": [
         "roMonsterDeathPose",
+        "createRoDeathSurfaces",
         "applyRoMonsterDeathPose",
         "createRoDeathDebris"
       ],
@@ -5581,8 +5582,8 @@
     },
     {
       "path": "src/view.js",
-      "bytes": 110187,
-      "lines": 391,
+      "bytes": 110183,
+      "lines": 392,
       "localImports": [
         "shared/arena-size.js",
         "shared/bloody-battlefield.js",
@@ -13844,7 +13845,7 @@
     },
     {
       "path": "tests/ragnarok-nature-expansion.test.js",
-      "bytes": 3156,
+      "bytes": 3199,
       "lines": 26,
       "localImports": [
         "shared/catalog.js",
@@ -14238,8 +14239,8 @@
     },
     {
       "path": "tests/ro-body-fragments.test.js",
-      "bytes": 2834,
-      "lines": 18,
+      "bytes": 3340,
+      "lines": 30,
       "localImports": [
         "src/ro-body-fragments.js",
         "src/ro-monster-death.js"
@@ -14850,8 +14851,8 @@
     },
     {
       "path": "tests/ro-faceted-geometry.test.js",
-      "bytes": 7526,
-      "lines": 43,
+      "bytes": 8251,
+      "lines": 60,
       "localImports": [
         "src/ro-faceted-geometry.js",
         "src/voxel-shell.js"

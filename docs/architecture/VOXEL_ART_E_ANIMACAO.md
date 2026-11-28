@@ -98,3 +98,7 @@ As últimas armas usam escultura geométrica no mundo; os ícones existentes con
 | Caminho frio e quente | Pausa na primeira aparição disfarçada por média baixa |
 
 Testes de arrays finitos, budgets, cache e dispose são necessários. O julgamento de silhueta, peso, textura e sensação de golpe exige imagem ou execução do renderer. Consulte também [a auditoria visual histórica](../RO_SKILL_VISUAL_AUDIT.md) sem tratar suas contagens antigas como cobertura atual.
+
+### Patas de Fabre e Luneto
+
+As patas são pequenas partes esculpidas na malha do corpo. A conversão facetada conserva as dimensões aplicadas à geometria, inclusive em malhas animadas. Ao morrer, Fabre e Luneto perdem o corpo em até 0,25 s, com voxels se soltando durante a inclinação. O perfil de colisão segue o catálogo físico já existente.

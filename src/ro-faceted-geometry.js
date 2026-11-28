@@ -109,7 +109,14 @@ export function createRoGeometryPresentation({scene,interval=100}={}){
   if(source.userData.roVoxelParts)geometry=roFacetedVoxelGeometry(source.userData.roVoxelParts,{chamfer,exposedFaces:source.userData.roVoxelFaces});
   else if(source.userData.roFacetedSurface)geometry=roFacetedSurfaceGeometry(source,{chamfer});
   else if(object.userData.roTerrainGrid)geometry=roFacetedTerrainGeometry({...object.userData.roTerrainGrid,chamfer});
-  else {const p=source.parameters;geometry=roFacetedBoxGeometry(p.width,p.height,p.depth,chamfer);copyBoxAttributes(source,geometry);}
+  else {
+   // BoxGeometry.parameters keeps the constructor size even after scale/translate.
+   if(!source.boundingBox)source.computeBoundingBox();
+   const size=source.boundingBox.getSize(new T.Vector3()),center=source.boundingBox.getCenter(new T.Vector3());
+   geometry=roFacetedBoxGeometry(size.x,size.y,size.z,chamfer);
+   geometry.translate(center.x,center.y,center.z);
+   copyBoxAttributes(source,geometry);
+  }
   syncInstanceAttributes(source,geometry);originals.set(geometry,source);const old=entry.geometry;entry.geometry=geometry;entry.key=key;if(old)(entry.retired||=[]).push(old);return geometry;
  }
  function update(now=globalThis.performance?.now?.()||Date.now()){

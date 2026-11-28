@@ -40,3 +40,20 @@ test('new instanced scenery adopts the active style on the next throttled traver
 test('one unsupported terrain source cannot interrupt the render loop or disable other faceted models',()=>{
  const scene=new T.Scene(),bad=new T.Mesh(new T.BoxGeometry(),new T.MeshLambertMaterial()),good=new T.Mesh(new T.BoxGeometry(),new T.MeshLambertMaterial());bad.userData.roTerrainGrid={columns:2,rows:2,heights:[]};bad.castShadow=good.castShadow=true;scene.add(bad,good);const original=bad.geometry,p=createRoGeometryPresentation({scene});p.setOptions({terrainStyle:'faceted'});assert.doesNotThrow(()=>p.update(0));assert.equal(bad.geometry,original);assert.equal(p.stats().skipped,1);assert.equal(p.stats().meshes,1);p.dispose();for(const m of [bad,good]){m.geometry.dispose();m.material.dispose();}
 });
+
+test('faceted limb geometry respects baked scale and translation',()=>{
+ const scene=new T.Scene(),source=new T.BoxGeometry(1,1,1);
+ source.scale(.12,.205,.20).translate(.31,.05,-.22);
+ source.computeBoundingBox();
+ const material=new T.MeshLambertMaterial(),limb=new T.Mesh(source,material);
+ limb.receiveShadow=true;
+ scene.add(limb);
+ const style=createRoGeometryPresentation({scene});
+ try{
+  style.setOptions({terrainStyle:'faceted'});
+  style.update(0);
+  assert.notEqual(limb.geometry,source);
+  limb.geometry.computeBoundingBox();
+  for(const key of ['min','max'])assert.ok(limb.geometry.boundingBox[key].distanceTo(source.boundingBox[key])<1e-6);
+ }finally{style.dispose();source.dispose();material.dispose();}
+});

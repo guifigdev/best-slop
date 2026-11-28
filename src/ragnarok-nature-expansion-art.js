@@ -19,13 +19,35 @@ export function ragnarokNatureExpansionSpec(key){
   b(-.40,1.02,.62,.22,.10,.06,0xffedb9);b(-.52,.91,.64,.08,.16,.04,0xfff8db);
   if(acid){for(const [x,z]of [[-.41,-.27],[.39,.13],[.1,-.45]])b(x,1.12,z,.12,.07,.12,0x77945d);b(.08,1.62,-.04,.10,.11,.10,0xc6d888);}else b(-.08,1.65,-.04,.11,.11,.11,0xe69f6c);motion='hop';eyeLine=.83;
  }else if(key==='lunatic'){
-  fur=0xe8e3f0;oval(0,.72,0,.78,.63,.64,[0x9690b0,0xc6bdd8,0xe9e5f3,0xfffbff],7,8);
+  fur=0xe8e3f0;oval(0,.72,0,.78,.63,.64,[0x9690b0,0xc6bdd8,0xe9e5f3,0xfffbff],7,7);
   for(let i=0;i<14;i++){const a=i*Math.PI/7;b(Math.cos(a)*.72,.7+Math.sin(a)*.48,-.13,.2,.2,.24,i%2?0xd4cde6:0xf5f0fa);}
-  for(const s of [-1,1]){rod([s*.25,1.05,0],[s*.4,1.98,-.12],.23,0xf7f3fb);rod([s*.25,1.13,.13],[s*.37,1.85,.04],.09,0xce98a8);leg(s*.33,.13,.32,.30,.25,.36,0xcac1de);}
+  for(const s of [-1,1]){rod([s*.25,1.05,0],[s*.4,1.98,-.12],.23,0xf7f3fb);rod([s*.25,1.13,.13],[s*.37,1.85,.04],.09,0xce98a8);b(s*.30,.13,.33,.24,.18,.27,0xc6bcd6);b(s*.30,.088,.47,.20,.13,.15,0xe5dbee);b(s*.27,.07,.54,.12,.085,.082,0xf4ebf8);}
   oval(0,.51,.50,.41,.25,.23,[0xc8bfd6,0xf3edf6],4,5);eyes(0,.78,.623,.26);b(0,.59,.74,.12,.08,.06,0xae7d92);oval(.70,.69,-.39,.24,.25,.24,[0xcfc5e2,0xf5edfb],4,4);eyeLine=.78;motion='hop';
  }else if(key==='fabre'){
-  fur=0xa8bd7c;for(let i=0;i<5;i++){const z=-.78+i*.4,y=.39+Math.sin(i*.6)*.08;oval(0,y,z,.40-i*.025,.34,.3,[0x6c8864,0xa7b980,0xd8dca0],5,5);for(const s of [-1,1]){leg(s*.36,.12,z,.15,.17,.20,0xa7896c);b(s*.33,y+.1,z,.11,.12,.10,0xd5b6a1);}}
-  oval(0,.45,1.04,.38,.36,.34,[0x819b6d,0xbbce90,0xe1e6ab],5,6);face(.53,1.36,.18);for(const s of [-1,1])rod([s*.18,.67,1],[s*.34,1,1.08],.07,0xa3af74);eyeLine=.53;motion='insect';
+  const moss=0x325d35,leaf=0x609b3c,lime=0x94c94f,ridge=0xb3d369,spiracle=0x365648;
+  const segments=[[-.85,.30,.26,.23],[-.50,.36,.32,.28],[-.13,.43,.39,.32],[.25,.49,.41,.34],[.63,.55,.36,.30]];
+  fur=leaf;
+  // The arched back sits on a narrow belly. Deep notches separate the rounded segments.
+  b(0,.27,-.12,.30,.30,1.76,moss);
+  for(const [z,y,width,height] of segments){
+   oval(0,y,z,width,height,.23,[moss,leaf,lime],4,4);
+   b(0,y+height*.91,z-.035,width*.72,.073,.135,ridge);
+   for(const side of [-1,1]){
+    const front=z>-.2;
+    const footZ=z+(front?.063:-.037),footX=side*width*.83;
+    b(footX,.135,footZ,front?.10:.13,.18,.115,moss);
+    b(footX+side*.027,.063,footZ+.045,front?.103:.125,.085,.13,front?0x49783a:leaf);
+    b(side*(width-.018),y-.025,z-.04,.069,.092,.104,spiracle);
+   }
+  }
+  oval(0,.66,1.03,.38,.36,.34,[moss,0x65a73f,0xa8d35b],5,6);
+  eyes(0,.75,1.34,.19,0x273c30);
+  b(0,.54,1.347,.14,.054,.055,moss);
+  for(const side of [-1,1]){
+   rod([side*.15,.91,.98],[side*.29,1.18,1.09],.065,moss,.12);
+   b(side*.29,1.18,1.09,.095,.09,.09,lime);
+  }
+  eyeLine=.75;motion='insect';
  }else if(key==='pupa'){
   fur=0x8c6d76;oval(0,1.1,0,.62,1.08,.52,[0x5d526d,0x826474,0xa88985,0xc2a68d],12,8);
   for(let j=0;j<11;j++){const y=.21+j*.17,r=Math.sqrt(Math.max(.05,1-((y-1.1)/1.1)**2));b((j%3-1)*.07,y,.45*r,.94*r,.075,.11,j%2?0xb69b86:0x6e5668);}

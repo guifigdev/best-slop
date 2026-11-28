@@ -24,12 +24,22 @@ export function roHitFragments(event,unit,time,heightAt=()=>0){
 }
 const models=new Map();
 export function roDeathFragments(unit,time,heightAt=()=>0){
- if(unit.alive!==false||!Number.isFinite(unit.died)||!unit.bonkEnemy)return[];const pose=roMonsterDeathPose(unit,time),start=unit.died+(pose?pose.duration+.2:.65),age=time-start;if(age<0||age>=.95)return[];
+ if(unit.alive!==false||!Number.isFinite(unit.died)||!unit.bonkEnemy)return[];const pose=roMonsterDeathPose(unit,time),start=unit.died+(pose?.bodyEnd?0:pose?pose.duration+.2:.65),age=time-start;if(age<0||age>=(pose?.bodyEnd?pose.bodyEnd+.72:.95))return[];
  const key=unit.ragnarokVisual;if(!models.has(key))models.set(key,ragnarokMonsterSpec(key));const spec=models.get(key);if(!spec)return[];
  const size=unit.size||1,yaw=unit.facing||0,c=Math.cos(yaw),s=Math.sin(yaw),tilt=pose?.tilt??1.4,ct=Math.cos(tilt),st=Math.sin(tilt),fade=Math.min(1,(.95-age)*4),parts=[];
  // Sample actual model blocks, preserving its palette and collapsed silhouette.
  const count=Math.min(64,spec.parts.length),stride=spec.parts.length/count;
- for(let i=0;i<count;i++){const p=spec.parts[Math.floor(i*stride)],a=i*2.39996+Number(unit.id||0),xx=(p[0]*ct-p[1]*st)*size,yy=Math.max(.08,(p[0]*st+p[1]*ct)*(pose?.scaleY||1)*size),zz=p[2]*size,rad=age*(.65+(i%5)*.18)*Math.sqrt(size),x=unit.x+xx*c+zz*s+Math.sin(a)*rad,z=unit.z-xx*s+zz*c+Math.cos(a)*rad,y=heightAt(x,z)+Math.max(.045,yy+(1.2+i%4*.25)*age-4.8*age*age),w=Math.min(.23,p[3])*.8*size*fade,h=Math.min(.23,p[4])*.8*size*fade,d=Math.min(.23,p[5])*.8*size*fade;parts.push([x,y,z,w,h,d,p[6],a+age*(i%2?4:-4)]);}
+ const waves=pose?.bodyEnd?Array.from({length:5},(_,i)=>{const release=pose.bodyEnd*(.06+i*.19),p=roMonsterDeathPose(unit,start+release);return{age:age-release,p,cos:Math.cos(p.tilt),sin:Math.sin(p.tilt)};}):null;
+ for(let i=0;i<count;i++){
+  const wave=waves?.[i%5],life=wave?.age??age;
+  if(wave&&(life<0||life>=.72))continue;
+  const p=spec.parts[Math.floor(i*stride)],a=i*2.39996+Number(unit.id||0),cs=wave?.cos??ct,sn=wave?.sin??st;
+  const shrink=wave?Math.min(1,(.72-life)*5):fade,waveScale=wave?.p.scaleX??1;
+  const xx=(p[0]*cs-p[1]*sn)*size*waveScale,yy=Math.max(.08,(p[0]*sn+p[1]*cs)*(wave?.p.scaleY??pose?.scaleY??1)*size),zz=p[2]*size;
+  const rad=life*(.65+(i%5)*.18)*Math.sqrt(size),x=unit.x+xx*c+zz*s+Math.sin(a)*rad,z=unit.z-xx*s+zz*c+Math.cos(a)*rad;
+  const y=heightAt(x,z)+Math.max(.045,yy+(1.2+i%4*.25)*life-4.8*life*life),limit=wave?.18:.23;
+  parts.push([x,y,z,Math.min(limit,p[3])*.8*size*shrink,Math.min(limit,p[4])*.8*size*shrink,Math.min(limit,p[5])*.8*size*shrink,p[6],a+life*(i%2?4:-4)]);
+ }
  return parts;
 }
 export function createRoBodyFragments({scene}){

@@ -200,7 +200,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ragnarok-job-art.js](../../src/ragnarok-job-art.js) | 21075 | 4 |
 | [src/ragnarok-monster-art.js](../../src/ragnarok-monster-art.js) | 1931 | 13 |
 | [src/ragnarok-mvp-art.js](../../src/ragnarok-mvp-art.js) | 21593 | 2 |
-| [src/ragnarok-nature-expansion-art.js](../../src/ragnarok-nature-expansion-art.js) | 17325 | 1 |
+| [src/ragnarok-nature-expansion-art.js](../../src/ragnarok-nature-expansion-art.js) | 18089 | 1 |
 | [src/ragnarok-tower-art-a.js](../../src/ragnarok-tower-art-a.js) | 30800 | 2 |
 | [src/ragnarok-tower-art-b.js](../../src/ragnarok-tower-art-b.js) | 29331 | 9 |
 | [src/ragnarok-tower-finale-art.js](../../src/ragnarok-tower-finale-art.js) | 3728 | 0 |
@@ -215,7 +215,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ro-audio.js](../../src/ro-audio.js) | 9621 | 2 |
 | [src/ro-axe-swing-art.js](../../src/ro-axe-swing-art.js) | 7048 | 1 |
 | [src/ro-biolab-art.js](../../src/ro-biolab-art.js) | 1166 | 0 |
-| [src/ro-body-fragments.js](../../src/ro-body-fragments.js) | 5731 | 3 |
+| [src/ro-body-fragments.js](../../src/ro-body-fragments.js) | 6280 | 3 |
 | [src/ro-body-selection-art.js](../../src/ro-body-selection-art.js) | 897 | 2 |
 | [src/ro-camera.js](../../src/ro-camera.js) | 1746 | 0 |
 | [src/ro-card-discovery.css](../../src/ro-card-discovery.css) | 3408 | 0 |
@@ -237,7 +237,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ro-equipment-bag.css](../../src/ro-equipment-bag.css) | 29467 | 0 |
 | [src/ro-equipment-icons.js](../../src/ro-equipment-icons.js) | 19315 | 0 |
 | [src/ro-expansion-scenery.js](../../src/ro-expansion-scenery.js) | 5569 | 0 |
-| [src/ro-faceted-geometry.js](../../src/ro-faceted-geometry.js) | 14858 | 1 |
+| [src/ro-faceted-geometry.js](../../src/ro-faceted-geometry.js) | 15141 | 1 |
 | [src/ro-faceted-surface.js](../../src/ro-faceted-surface.js) | 5778 | 0 |
 | [src/ro-fire-impact-art.js](../../src/ro-fire-impact-art.js) | 7618 | 3 |
 | [src/ro-firewall-art.js](../../src/ro-firewall-art.js) | 3428 | 2 |
@@ -264,7 +264,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ro-mobile-hud.css](../../src/ro-mobile-hud.css) | 12830 | 0 |
 | [src/ro-mobile-hud.js](../../src/ro-mobile-hud.js) | 5679 | 3 |
 | [src/ro-model-prewarm-worker.js](../../src/ro-model-prewarm-worker.js) | 868 | 1 |
-| [src/ro-monster-death.js](../../src/ro-monster-death.js) | 3586 | 1 |
+| [src/ro-monster-death.js](../../src/ro-monster-death.js) | 6083 | 1 |
 | [src/ro-mount-art.js](../../src/ro-mount-art.js) | 702 | 1 |
 | [src/ro-mvp-domain-art.js](../../src/ro-mvp-domain-art.js) | 5281 | 0 |
 | [src/ro-mvp-impact-art.js](../../src/ro-mvp-impact-art.js) | 9135 | 3 |
@@ -364,7 +364,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/unit-inspector.js](../../src/unit-inspector.js) | 15407 | 12 |
 | [src/unit-ownership.js](../../src/unit-ownership.js) | 400 | 0 |
 | [src/unit-selection-footprint.js](../../src/unit-selection-footprint.js) | 437 | 1 |
-| [src/view.js](../../src/view.js) | 110187 | 119 |
+| [src/view.js](../../src/view.js) | 110183 | 119 |
 | [src/visual-fluid.js](../../src/visual-fluid.js) | 5615 | 0 |
 | [src/voxel-fire.js](../../src/voxel-fire.js) | 3313 | 0 |
 | [src/voxel-fluid-surface.js](../../src/voxel-fluid-surface.js) | 2818 | 0 |
@@ -869,7 +869,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ragnarok-habitats.test.js](../../tests/ragnarok-habitats.test.js) | 5109 | 2 |
 | [tests/ragnarok-job-art.test.js](../../tests/ragnarok-job-art.test.js) | 4815 | 2 |
 | [tests/ragnarok-mvp-art.test.js](../../tests/ragnarok-mvp-art.test.js) | 4391 | 3 |
-| [tests/ragnarok-nature-expansion.test.js](../../tests/ragnarok-nature-expansion.test.js) | 3156 | 3 |
+| [tests/ragnarok-nature-expansion.test.js](../../tests/ragnarok-nature-expansion.test.js) | 3199 | 3 |
 | [tests/ragnarok-progression.test.js](../../tests/ragnarok-progression.test.js) | 7372 | 10 |
 | [tests/ragnarok-techniques.test.js](../../tests/ragnarok-techniques.test.js) | 11947 | 8 |
 | [tests/ragnarok-tower-a.test.js](../../tests/ragnarok-tower-a.test.js) | 3632 | 2 |
@@ -890,7 +890,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ro-beginner-field.test.js](../../tests/ro-beginner-field.test.js) | 3387 | 5 |
 | [tests/ro-biolab.test.js](../../tests/ro-biolab.test.js) | 3003 | 6 |
 | [tests/ro-body-contact-art.test.js](../../tests/ro-body-contact-art.test.js) | 3504 | 9 |
-| [tests/ro-body-fragments.test.js](../../tests/ro-body-fragments.test.js) | 2834 | 2 |
+| [tests/ro-body-fragments.test.js](../../tests/ro-body-fragments.test.js) | 3340 | 2 |
 | [tests/ro-build-equipment.test.js](../../tests/ro-build-equipment.test.js) | 3329 | 4 |
 | [tests/ro-camera.test.js](../../tests/ro-camera.test.js) | 3541 | 2 |
 | [tests/ro-card-discovery.test.js](../../tests/ro-card-discovery.test.js) | 4487 | 5 |
@@ -922,7 +922,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ro-equipment-target-bonuses.test.js](../../tests/ro-equipment-target-bonuses.test.js) | 5207 | 9 |
 | [tests/ro-expanded-skill-art.test.js](../../tests/ro-expanded-skill-art.test.js) | 3956 | 3 |
 | [tests/ro-expanded-skills.test.js](../../tests/ro-expanded-skills.test.js) | 9410 | 6 |
-| [tests/ro-faceted-geometry.test.js](../../tests/ro-faceted-geometry.test.js) | 7526 | 2 |
+| [tests/ro-faceted-geometry.test.js](../../tests/ro-faceted-geometry.test.js) | 8251 | 2 |
 | [tests/ro-faceted-surface.test.js](../../tests/ro-faceted-surface.test.js) | 6525 | 5 |
 | [tests/ro-fire-impact-art.test.js](../../tests/ro-fire-impact-art.test.js) | 7733 | 4 |
 | [tests/ro-firewall-art.test.js](../../tests/ro-firewall-art.test.js) | 4220 | 2 |
