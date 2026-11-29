@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {unitBodyHull,unitBodyRayContact} from '../shared/unit-body-shape.js';
+import {RO_MONSTER_BODY_HULLS} from '../shared/ro-monster-body-hulls.js';
 import {roPhysicalAimTarget} from '../shared/ro-manual-aim.js';
 import {createRoEquipment} from '../shared/ragnarok-equipment.js';
 import {Game} from '../shared/simulation.js';
@@ -101,4 +103,28 @@ test('the red melee target needs a living hitbox on the aim ray, in reach and un
  assert.equal(select([{...enemy,alive:false}]),undefined);
  assert.equal(select([enemy],{x:0,z:9},{visible:()=>false}),undefined);
  assert.equal(select([enemy],{x:0,z:9},{map:{obstacles:[{x:0,z:1,w:1,d:.6,h:2}]}}),undefined);
+});
+
+test('aim ray broad phase preserves contact against every scaled, rotated body outline',()=>{
+ const origin={x:-.6,z:1.3},range=3;
+ for(const key of Object.keys(RO_MONSTER_BODY_HULLS)){
+  for(const [i,yaw] of [.7,1.4,2.1,5.6].entries()){
+   const unit={x:1.1,z:0,bonkEnemy:true,ragnarokVisual:key,facing:yaw,size:.55+i*.65};
+   const hull=unitBodyHull(unit);
+   for(let step=0;step<28;step++){
+    const angle=step*Math.PI/14,dx=Math.sin(angle),dz=Math.cos(angle);
+    let first=0,last=range;
+    for(let v=0;v<hull.length;v++){
+     const a=hull[v],b=hull[(v+1)%hull.length],ex=b.x-a.x,ez=b.z-a.z;
+     const offset=ex*(origin.z-a.z)-ez*(origin.x-a.x),slope=ex*dz-ez*dx;
+     if(Math.abs(slope)<1e-10){if(offset<0)last=-1;continue;}
+     const t=-offset/slope;
+     if(slope>0)first=Math.max(first,t);else last=Math.min(last,t);
+    }
+    const actual=unitBodyRayContact(unit,origin,dx,dz,range);
+    if(first>last)assert.equal(actual,null,key);
+    else near(actual,first);
+   }
+  }
+ }
 });
