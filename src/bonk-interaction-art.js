@@ -22,7 +22,8 @@ void main(){vec2 q=vUv*2.0-1.0;float pulse=0.90+0.10*sin(glowTime*2.4+vPhase);fl
 if(vKind<0.5){float r=length(q);a=(exp(-r*r*4.0)*0.64+pow(max(0.0,1.0-r),3.0)*0.40)*(1.0-smoothstep(0.80,1.0,r));}
 else if(vKind<1.5){float core=pow(max(0.0,1.0-abs(q.x)),5.0);float vertical=smoothstep(-1.0,-0.85,q.y)*pow(max(0.0,1.0-vUv.y),0.8);a=core*vertical*0.46;}
 else if(vKind<2.5){float vertical=pow(max(0.0,1.0-abs(q.x)*5.0),2.0)*pow(max(0.0,1.0-abs(q.y)),1.8);float horizontal=pow(max(0.0,1.0-abs(q.y)*5.0),2.0)*pow(max(0.0,1.0-abs(q.x)),1.8);a=max(vertical,horizontal)*0.95;}
-else{vec2 p=vUv;float stem=step(0.26,p.x)*step(p.x,0.39)*step(0.19,p.y)*step(p.y,0.81);float arm=step(0.34,p.x)*step(p.x,0.73)*max(max(step(abs(p.y-0.25),0.06),step(abs(p.y-0.5),0.06)),step(abs(p.y-0.75),0.06));float border=pow(max(0.0,1.0-length(q)),2.0)*0.22;a=max(stem,arm)*0.98+border;}
+else if(vKind<3.5){vec2 p=vUv;float stem=step(0.26,p.x)*step(p.x,0.39)*step(0.19,p.y)*step(p.y,0.81);float arm=step(0.34,p.x)*step(p.x,0.73)*max(max(step(abs(p.y-0.25),0.06),step(abs(p.y-0.5),0.06)),step(abs(p.y-0.75),0.06));float border=pow(max(0.0,1.0-length(q)),2.0)*0.22;a=max(stem,arm)*0.98+border;}
+else a=exp(-dot(q,q)*5.5)*0.075;
 a*=pulse;if(a<0.005)discard;gl_FragColor=vec4(vGlow,a);
 #include <colorspace_fragment>
 }`;
@@ -45,12 +46,17 @@ export function createBonkInteractionGlow({parent,heightAt=()=>0}){
   let count=0;culled=0;ids=[];const useFrustum=!!camera?.projectionMatrix&&!!camera?.matrixWorldInverse;if(useFrustum)frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
   const put=(x,y,z,w,h,color,kind,phase)=>{if(count>=B.instances)return;dummy.position.set(x,y,z);dummy.scale.set(w,h,1);dummy.rotation.set(0,0,0);dummy.updateMatrix();mesh.setMatrixAt(count,dummy.matrix);mesh.setColorAt(count,tint.setHex(color));kinds.setX(count,kind);phases.setX(count,phase);count++;};
   for(const o of sources){
-   const ground=heightAt(o.x,o.z)||0,equipment=o.glowSource==='equipment',shrine=o.type==='shrine',center=equipment?.66:shrine?1.75:.80,phase=(hash(o.id)%997)*.031;
-   sphere.center.set(o.x,ground+center+1.1,o.z);sphere.radius=3.4;if(useFrustum&&!frustum.intersectsSphere(sphere)){culled++;continue;}ids.push(o.id);
-   const pulse=1+Math.sin(time*1.7+phase)*.05,halo=(equipment?2.0:shrine?3.35:2.85)*pulse,color=equipment?0xffe6a2:shrine?0xffebbb:0xffdb91;
+   const ground=heightAt(o.x,o.z)||0,equipment=o.glowSource==='equipment',shrine=o.type==='shrine',center=equipment?.39:shrine?1.75:.80,phase=(hash(o.id)%997)*.031;
+   sphere.center.set(o.x,ground+center+(equipment?0:1.1),o.z);sphere.radius=equipment?.5:3.4;if(useFrustum&&!frustum.intersectsSphere(sphere)){culled++;continue;}ids.push(o.id);
+   const pulse=1+Math.sin(time*1.7+phase)*.05,color=shrine?0xffebbb:0xffdb91;
+   if(equipment){
+    put(o.x,ground+center,o.z,.46,.46,0xe8c781,4,phase);
+    continue;
+   }
+   const halo=(shrine?3.35:2.85)*pulse;
    put(o.x,ground+center,o.z,halo,halo,color,0,phase);
-   put(o.x,ground+center+1.15,o.z,equipment?.65:.82,equipment?2.9:3.7,color,1,phase);
-   for(let j=0;j<3;j++){const life=(time*.32+j/3+phase*.13)%1,a=phase+j*2.4+time*.25,r=equipment?.34:.48;put(o.x+Math.sin(a)*r,ground+center-.12+life*(equipment?1.8:2.3),o.z+Math.cos(a)*r,.26,.26,0xfff2cf,2,phase+j);}
+   put(o.x,ground+center+1.15,o.z,.82,3.7,color,1,phase);
+   for(let j=0;j<3;j++){const life=(time*.32+j/3+phase*.13)%1,a=phase+j*2.4+time*.25;put(o.x+Math.sin(a)*.48,ground+center-.12+life*2.3,o.z+Math.cos(a)*.48,.26,.26,0xfff2cf,2,phase+j);}
    if(o.near)put(o.x,ground+center+2.15,o.z,.5,.5,0xfff3d6,3,phase);
   }
   mesh.count=count;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;kinds.needsUpdate=phases.needsUpdate=true;root.visible=count>0;

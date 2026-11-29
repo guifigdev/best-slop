@@ -15,8 +15,8 @@ export function roMeleeTip(unit){
  tips.set(key,tip);return tip;
 }
 // Exactly the same shoulder, grip, wrist and Euler order as the live weapon rig.
-export function roMeleeTipPoint(unit,age,duration,kind='sword'){
- const pose=roMeleePose(age,duration,kind),tip=new T.Vector3(...roMeleeTip(unit)).applyEuler(new T.Euler(pose.wristX,0,pose.wristZ));
+export function roMeleeTipPoint(unit,age,duration,kind='sword',bladePoint=roMeleeTip(unit)){
+ const pose=roMeleePose(age,duration,kind),tip=new T.Vector3(...bladePoint).applyEuler(new T.Euler(pose.wristX,0,pose.wristZ));
  tip.add(new T.Vector3(.078,-.416,.0884)).applyEuler(new T.Euler(pose.x,pose.y,pose.z,'YXZ')).add(new T.Vector3(.338,1.066,pose.push));
  return tip.multiplyScalar(unit?.size||1).toArray();
 }

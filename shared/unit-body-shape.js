@@ -10,6 +10,27 @@ export function unitBodyStrikePoint(unit,point){
  const hull=unitBodyHull(unit);if(!hull){const dx=point.x-unit.x,dz=point.z-unit.z,d=Math.hypot(dx,dz)||1,r=unit.collisionRadius||.45;return{x:unit.x+dx/d*r,z:unit.z+dz/d*r};}
  let nearest={x:unit.x,z:unit.z},distance=Infinity;for(let i=0;i<hull.length;i++){const a=hull[i],b=hull[(i+1)%hull.length],dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.z-a.z)*dz)/(dx*dx+dz*dz||1))),p={x:a.x+dx*t,z:a.z+dz*t},d=Math.hypot(p.x-point.x,p.z-point.z);if(d<distance){distance=d;nearest=p;}}return nearest;
 }
+// First intersection of a unit's live collision outline with a finite aim ray.
+export function unitBodyRayContact(unit,origin,dx,dz,range){
+ const hull=unitBodyHull(unit);
+ if(!hull){
+  const x=unit.x-origin.x,z=unit.z-origin.z,r=unit.collisionRadius||.45;
+  const along=x*dx+z*dz,across=x*dz-z*dx,disc=r*r-across*across;
+  if(disc<0)return null;
+  const half=Math.sqrt(disc),nearest=Math.max(0,along-half);
+  return along+half>=0&&nearest<=range?nearest:null;
+ }
+ let enter=0,exit=range;
+ for(let i=0;i<hull.length;i++){
+  const a=hull[i],b=hull[(i+1)%hull.length],x=b.x-a.x,z=b.z-a.z;
+  const offset=x*(origin.z-a.z)-z*(origin.x-a.x),slope=x*dz-z*dx;
+  if(Math.abs(slope)<1e-10){if(offset<0)return null;continue;}
+  const t=-offset/slope;
+  if(slope>0)enter=Math.max(enter,t);else exit=Math.min(exit,t);
+  if(enter>exit)return null;
+ }
+ return enter;
+}
 // Distance from a point to the measured body, rather than its enclosing circle.
 export function unitBodyGap(unit,point,radius=unit.collisionRadius||.45){
  const hull=unitBodyHull(unit);if(!hull)return Math.hypot(unit.x-point.x,unit.z-point.z)-radius;

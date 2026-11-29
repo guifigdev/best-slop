@@ -1,5 +1,5 @@
 import {RO_EQUIPMENT} from '../shared/ragnarok-equipment.js';
-export const BONK_EQUIPMENT_ART_BUDGET=Object.freeze({partsPerItem:4,nearbyGlints:8,glintParts:24,glintDistance:20});
+export const BONK_EQUIPMENT_ART_BUDGET=Object.freeze({partsPerItem:4});
 export function bonkEquipmentPickupParts(pickup,time=0){
  const d=RO_EQUIPMENT[pickup.item?.key],parts=[],b=(x,y,z,w,h,depth,c,a=0)=>parts.push([x,y,z,w,h,depth,c,a]),steel=0x9bb8ce,gold=0xe8c780,wood=0x795c42,bob=Math.sin(time*1.7+(Number(pickup.id)||0))*.05;
  if(d?.slot==='accessory'){for(let j=0;j<4;j++){const a=j*Math.PI/2;b(Math.sin(a)*.24,.45+bob,Math.cos(a)*.24,j%2?.15:.47,.16,j%2?.47:.15,gold,a*.15);}return parts;}
@@ -11,10 +11,5 @@ export function bonkEquipmentPickupParts(pickup,time=0){
  else if(d?.slot==='shoes'){b(-.2,.38+bob,0,.25,.46,.38,wood);b(.2,.38+bob,0,.25,.46,.38,wood);b(0,.59+bob,0,.68,.1,.4,gold);}
  else if(d?.slot==='offhand'){b(0,.53+bob,0,.6,.68,.15,steel);b(0,.53+bob,.1,.1,.52,.08,gold);b(0,.53+bob,.1,.46,.1,.08,gold);}
  else{b(0,.52+bob,0,.53,.62,.28,steel);b(-.35,.72+bob,0,.24,.24,.35,gold);b(.35,.72+bob,0,.24,.24,.35,gold);}
- return parts;
-}
-export function bonkEquipmentGlints(pickups,hero,time=0){
- const B=BONK_EQUIPMENT_ART_BUDGET,near=(pickups||[]).filter(p=>p.type==='equipment'&&Math.hypot(p.x-hero.x,p.z-hero.z)<=B.glintDistance).sort((a,b)=>Math.hypot(a.x-hero.x,a.z-hero.z)-Math.hypot(b.x-hero.x,b.z-hero.z)).slice(0,B.nearbyGlints),parts=[];
- for(const p of near){const phase=((time*.6+(Number(p.id)||0)*.173)%1+1)%1;if(phase>.65)continue;const y=1.2+Math.sin(phase*Math.PI)*.2,size=.025+Math.sin(phase*Math.PI)*.015;parts.push([p.x,y,p.z,size*3,.035,.035,0x9baf99,0],[p.x,y,p.z,.035,size*3,.035,0x9baf99,0],[p.x,y,p.z,.035,.035,size*3,0x9baf99,0]);}
  return parts;
 }

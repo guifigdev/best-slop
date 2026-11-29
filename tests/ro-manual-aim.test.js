@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {roPhysicalAimTarget} from '../shared/ro-manual-aim.js';
+import {createRoEquipment} from '../shared/ragnarok-equipment.js';
 import {Game} from '../shared/simulation.js';
 import {RO_CAST_MOVE_MULTIPLIER,RO_BASE_MOVE_SPEED} from '../shared/ro-locomotion.js';
 import {bonkStats} from '../shared/bonk.js';
@@ -69,4 +71,34 @@ test('Ragnarok UI selects directed skills, left-click confirms and right-click c
 test('Golpe Fulminante and other melee hotkeys attack the current reticle target immediately without opening a ground circle',()=>{
  const sent=[],interactions=[],state={options:{mode:'bonk'},players:{p:1},units:[{id:1,alive:true}],bonk:{stage:'playing',weapons:[{key:'basic',kind:'slash'},{key:'bash',kind:'slash',ready:true}]}},ui=createBonkUI({getState:()=>state,getOwner:()=> 'p',send:c=>(sent.push(c),true),view:{roAimPoint:()=>({x:3,z:5,target:2}),setInteraction:k=>interactions.push(k)}});
  ui.action('skill',1);assert.deepEqual(sent,[{type:'bkCast',key:'bash',x:3,z:5,target:2}]);assert.equal(ui.aiming(),null);assert.ok(!interactions.includes('ground'));
+});
+
+test('AUTO physical attack follows the live cursor while strafing, and leaves enemies behind alone',()=>{
+ const {g,u}=arena(),gear=createRoEquipment('sword','test-sword');
+ Object.assign(u,{roLineage:'dragonknight',roInventory:[gear],roEquipment:{weapon:gear.id},bonkSkillAuto:{basic:true}});
+ const front=enemy(g,u,0,-1.4),back=enemy(g,u,0,1.15),hp=front.hp;
+ const view={roAimPoint:({target})=>{assert.equal(target,false);return{x:u.x,z:u.z-8};}};
+ const ui=createBonkUI({getState:()=>g.snapshot('p'),getOwner:()=> 'p',send:c=>g.command('p',c),getHeld:()=>new Set(['d']),view});
+ ui.updateInput(1000);g.tick(.05);
+ assert.ok(u.x>0,'walking right does not replace the attack heading');
+ const attack=g.effects.find(e=>e.type==='roAttack'&&e.skillKey==='basic');
+ assert.equal(attack?.target,front.id);
+ assert.ok(Math.cos(attack.direction)<-.99);
+ assert.ok(front.hp<hp);
+ assert.equal(back.hp,hp);
+ g.units=g.units.filter(e=>e!==front);g.effects=[];unlock(u);
+ ui.updateInput(1300);g.tick(.05);
+ assert.ok(!g.effects.some(e=>e.type==='roAttack'&&e.skillKey==='basic'));
+ assert.equal(back.hp,hp);
+});
+
+test('the red melee target needs a living hitbox on the aim ray, in reach and unobstructed',()=>{
+ const u={id:1,alive:true,x:0,z:0,collisionRadius:.38}, enemy={id:2,bonkEnemy:true,alive:true,x:0,z:1.8,collisionRadius:.37},back={...enemy,id:3,z:-1.2},weapon={key:'basic',kind:'slash',range:2.1};
+ const select=(targets,aim={x:0,z:9},opts={})=>roPhysicalAimTarget(u,targets,aim,weapon,{area:1},opts.map,opts.visible)?.id;
+ assert.equal(select([back,enemy]),enemy.id);
+ assert.equal(select([{...enemy,z:5}]),undefined);
+ assert.equal(select([{...enemy,x:1.3}]),undefined);
+ assert.equal(select([{...enemy,alive:false}]),undefined);
+ assert.equal(select([enemy],{x:0,z:9},{visible:()=>false}),undefined);
+ assert.equal(select([enemy],{x:0,z:9},{map:{obstacles:[{x:0,z:1,w:1,d:.6,h:2}]}}),undefined);
 });
