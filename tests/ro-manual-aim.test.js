@@ -128,3 +128,31 @@ test('aim ray broad phase preserves contact against every scaled, rotated body o
   }
  }
 });
+
+test('WASD keeps the last authoritative aim when the pointer stops sending updates',()=>{
+ for(const release of [true,false]){
+  const {g,u}=arena();
+  assert.ok(g.command('p',{type:'bkAim',active:true,tracking:true,x:u.x,z:u.z-8}));
+  g.tick(.05);
+  near(Math.cos(u.facing),-1);
+  if(release)assert.ok(g.command('p',{type:'bkAim',active:false}));
+  for(let i=0;i<14;i++)g.tick(.05);
+  const startX=u.x;
+  assert.ok(g.command('p',{type:'bkMove',dx:1,dz:0}));
+  g.tick(.05);
+  assert.ok(u.x>startX);
+  near(Math.cos(u.facing),-1);
+ }
+});
+
+test('a captured click sends the aim ray for the basic and the ground pointer for traps',()=>{
+ for(const groundSkill of [false,true]){
+  const sent=[],hero={id:1,alive:true},weapons=[{key:'basic',kind:'slash',ready:true},{key:'trap',kind:'zone',ready:true}];
+  const state={options:{mode:'bonk'},players:{p:1},units:[hero],bonk:{stage:'playing',weapons}};
+  const ui=createBonkUI({getState:()=>state,getOwner:()=> 'p',send:c=>(sent.push(c),true),getHeld:()=>new Set(),view:{}});
+  if(groundSkill)ui.action('skill',1);
+  ui.point({button:0,aimPressed:true,point:{x:2,z:3},directionalPoint:{x:9,z:10}});
+  const cast=sent.find(c=>c.type==='bkCast');
+  assert.deepEqual(cast,groundSkill?{type:'bkCast',key:'trap',x:2,z:3}:{type:'bkCast',key:'basic',x:9,z:10});
+ }
+});

@@ -3,7 +3,8 @@ import {roSkillTargetRange} from './ro-skill-range.js';
 import {unitBodyGap,unitBodyStrikePoint,unitBodyRayContact} from './unit-body-shape.js';
 export const RO_MANUAL_AIM_LEASE=.55;
 const CURSOR_ATTACKS=new Set(['slash','projectile','chain','cone']);
-export const roSkillAim=(weapon,aim)=>aim?.tracking&&!CURSOR_ATTACKS.has(weapon?.kind)?null:aim;
+export const roIsDirectionalAttack=weapon=>CURSOR_ATTACKS.has(weapon?.kind);
+export const roSkillAim=(weapon,aim)=>aim?.tracking&&!roIsDirectionalAttack(weapon)?null:aim;
 export function validateRoManualAim(game,unit,value){
  if(!value||!Number.isFinite(value.x)||!Number.isFinite(value.z)||Math.abs(value.x)>115||Math.abs(value.z)>115)return null;
  const tracking=value.type==='bkAim'&&value.tracking===true,target=tracking?undefined:value.target;
