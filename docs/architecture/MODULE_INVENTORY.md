@@ -26,7 +26,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | .wav | 525 | 20911376 |
 | .woff2 | 4 | 102260 |
 
-## src (358 módulos)
+## src (359 módulos)
 
 | Módulo | Bytes de fonte | Imports locais encontrados |
 | --- | ---: | ---: |
@@ -51,7 +51,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/bonk-tree-art.js](../../src/bonk-tree-art.js) | 7033 | 0 |
 | [src/bonk-ui.js](../../src/bonk-ui.js) | 58613 | 28 |
 | [src/bonk-visibility.js](../../src/bonk-visibility.js) | 8181 | 0 |
-| [src/bonk-world.js](../../src/bonk-world.js) | 38574 | 29 |
+| [src/bonk-world.js](../../src/bonk-world.js) | 38328 | 29 |
 | [src/bonk.css](../../src/bonk.css) | 20478 | 1 |
 | [src/camera-input.js](../../src/camera-input.js) | 2831 | 0 |
 | [src/camera-navigation.js](../../src/camera-navigation.js) | 3970 | 4 |
@@ -197,7 +197,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ragnarok-dark-expansion-art.js](../../src/ragnarok-dark-expansion-art.js) | 18917 | 1 |
 | [src/ragnarok-element-art.js](../../src/ragnarok-element-art.js) | 7804 | 0 |
 | [src/ragnarok-forest-art.js](../../src/ragnarok-forest-art.js) | 6968 | 0 |
-| [src/ragnarok-job-art.js](../../src/ragnarok-job-art.js) | 21075 | 4 |
+| [src/ragnarok-job-art.js](../../src/ragnarok-job-art.js) | 21256 | 4 |
 | [src/ragnarok-monster-art.js](../../src/ragnarok-monster-art.js) | 1931 | 13 |
 | [src/ragnarok-mvp-art.js](../../src/ragnarok-mvp-art.js) | 21593 | 2 |
 | [src/ragnarok-nature-expansion-art.js](../../src/ragnarok-nature-expansion-art.js) | 18089 | 1 |
@@ -209,7 +209,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ro-assassin-impact-art.js](../../src/ro-assassin-impact-art.js) | 6266 | 1 |
 | [src/ro-atlas-shaders.js](../../src/ro-atlas-shaders.js) | 3069 | 0 |
 | [src/ro-atmosphere.js](../../src/ro-atmosphere.js) | 14582 | 0 |
-| [src/ro-attack-art.js](../../src/ro-attack-art.js) | 29843 | 8 |
+| [src/ro-attack-art.js](../../src/ro-attack-art.js) | 29933 | 8 |
 | [src/ro-audio-assets.js](../../src/ro-audio-assets.js) | 136128 | 1 |
 | [src/ro-audio-settings.js](../../src/ro-audio-settings.js) | 2256 | 0 |
 | [src/ro-audio.js](../../src/ro-audio.js) | 9621 | 2 |
@@ -237,13 +237,13 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ro-equipment-bag.css](../../src/ro-equipment-bag.css) | 29467 | 0 |
 | [src/ro-equipment-icons.js](../../src/ro-equipment-icons.js) | 19315 | 0 |
 | [src/ro-expansion-scenery.js](../../src/ro-expansion-scenery.js) | 5569 | 0 |
-| [src/ro-faceted-geometry.js](../../src/ro-faceted-geometry.js) | 15141 | 1 |
+| [src/ro-faceted-geometry.js](../../src/ro-faceted-geometry.js) | 19510 | 1 |
 | [src/ro-faceted-surface.js](../../src/ro-faceted-surface.js) | 5778 | 0 |
 | [src/ro-fire-impact-art.js](../../src/ro-fire-impact-art.js) | 7618 | 3 |
 | [src/ro-firewall-art.js](../../src/ro-firewall-art.js) | 3428 | 2 |
 | [src/ro-first-person-look.js](../../src/ro-first-person-look.js) | 2303 | 0 |
-| [src/ro-first-person-weapon.js](../../src/ro-first-person-weapon.js) | 11944 | 3 |
-| [src/ro-ground-area-art.js](../../src/ro-ground-area-art.js) | 10071 | 4 |
+| [src/ro-first-person-weapon.js](../../src/ro-first-person-weapon.js) | 15054 | 4 |
+| [src/ro-ground-area-art.js](../../src/ro-ground-area-art.js) | 10023 | 4 |
 | [src/ro-ground-icon-atlas.js](../../src/ro-ground-icon-atlas.js) | 12710 | 0 |
 | [src/ro-ground-item-art.js](../../src/ro-ground-item-art.js) | 4008 | 3 |
 | [src/ro-hit-reaction.js](../../src/ro-hit-reaction.js) | 1094 | 0 |
@@ -301,9 +301,9 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ro-skill-library.js](../../src/ro-skill-library.js) | 9768 | 8 |
 | [src/ro-slam-art.js](../../src/ro-slam-art.js) | 4329 | 1 |
 | [src/ro-snow-village-art.js](../../src/ro-snow-village-art.js) | 1171 | 0 |
-| [src/ro-solid-hit-art.js](../../src/ro-solid-hit-art.js) | 8169 | 3 |
+| [src/ro-solid-hit-art.js](../../src/ro-solid-hit-art.js) | 5586 | 3 |
 | [src/ro-thief-combat.js](../../src/ro-thief-combat.js) | 3165 | 0 |
-| [src/ro-thief-job-art.js](../../src/ro-thief-job-art.js) | 8496 | 1 |
+| [src/ro-thief-job-art.js](../../src/ro-thief-job-art.js) | 8530 | 1 |
 | [src/ro-tower-art.js](../../src/ro-tower-art.js) | 3616 | 0 |
 | [src/ro-town-art.js](../../src/ro-town-art.js) | 2167 | 2 |
 | [src/ro-town-npc-models.js](../../src/ro-town-npc-models.js) | 4151 | 0 |
@@ -315,6 +315,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/ro-visual-panel.js](../../src/ro-visual-panel.js) | 4869 | 2 |
 | [src/ro-voxel-weapons.js](../../src/ro-voxel-weapons.js) | 2612 | 2 |
 | [src/ro-warning-footprints.js](../../src/ro-warning-footprints.js) | 711 | 1 |
+| [src/ro-weapon-ghost.js](../../src/ro-weapon-ghost.js) | 7098 | 2 |
 | [src/ro-weapon-model-data.js](../../src/ro-weapon-model-data.js) | 2282731 | 0 |
 | [src/ro-weapon-rig.js](../../src/ro-weapon-rig.js) | 6059 | 4 |
 | [src/ro-world-atlas.css](../../src/ro-world-atlas.css) | 2440 | 2 |
@@ -364,7 +365,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [src/unit-inspector.js](../../src/unit-inspector.js) | 15407 | 12 |
 | [src/unit-ownership.js](../../src/unit-ownership.js) | 400 | 0 |
 | [src/unit-selection-footprint.js](../../src/unit-selection-footprint.js) | 437 | 1 |
-| [src/view.js](../../src/view.js) | 110183 | 119 |
+| [src/view.js](../../src/view.js) | 112882 | 121 |
 | [src/visual-fluid.js](../../src/visual-fluid.js) | 5615 | 0 |
 | [src/voxel-fire.js](../../src/voxel-fire.js) | 3313 | 0 |
 | [src/voxel-fluid-surface.js](../../src/voxel-fluid-surface.js) | 2818 | 0 |
@@ -405,7 +406,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [shared/bonk-catalog.js](../../shared/bonk-catalog.js) | 6804 | 3 |
 | [shared/bonk-level.js](../../shared/bonk-level.js) | 10651 | 6 |
 | [shared/bonk-spatial.js](../../shared/bonk-spatial.js) | 2962 | 0 |
-| [shared/bonk.js](../../shared/bonk.js) | 83543 | 66 |
+| [shared/bonk.js](../../shared/bonk.js) | 84303 | 66 |
 | [shared/boss-patterns.js](../../shared/boss-patterns.js) | 2747 | 1 |
 | [shared/castle-build-rules.js](../../shared/castle-build-rules.js) | 5454 | 3 |
 | [shared/castle-builders.js](../../shared/castle-builders.js) | 2986 | 0 |
@@ -511,7 +512,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [shared/ro-damage-formulas.js](../../shared/ro-damage-formulas.js) | 3962 | 3 |
 | [shared/ro-death-inventory.js](../../shared/ro-death-inventory.js) | 1027 | 1 |
 | [shared/ro-debug.js](../../shared/ro-debug.js) | 2982 | 2 |
-| [shared/ro-difficulty.js](../../shared/ro-difficulty.js) | 1291 | 0 |
+| [shared/ro-difficulty.js](../../shared/ro-difficulty.js) | 1401 | 0 |
 | [shared/ro-double-attack.js](../../shared/ro-double-attack.js) | 1409 | 0 |
 | [shared/ro-encounters.js](../../shared/ro-encounters.js) | 3054 | 1 |
 | [shared/ro-environment-hazards.js](../../shared/ro-environment-hazards.js) | 10512 | 3 |
@@ -575,7 +576,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [shared/ro-skill-ranks.js](../../shared/ro-skill-ranks.js) | 314 | 0 |
 | [shared/ro-skill-source.js](../../shared/ro-skill-source.js) | 1070 | 0 |
 | [shared/ro-sp-cost-data.js](../../shared/ro-sp-cost-data.js) | 38206 | 0 |
-| [shared/ro-survivor-balance.js](../../shared/ro-survivor-balance.js) | 2255 | 7 |
+| [shared/ro-survivor-balance.js](../../shared/ro-survivor-balance.js) | 3126 | 7 |
 | [shared/ro-synergy-equipment.js](../../shared/ro-synergy-equipment.js) | 8280 | 0 |
 | [shared/ro-terrain-relief.js](../../shared/ro-terrain-relief.js) | 6116 | 1 |
 | [shared/ro-tower-layout.js](../../shared/ro-tower-layout.js) | 569 | 0 |
@@ -887,7 +888,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ro-auto-skill-queue.test.js](../../tests/ro-auto-skill-queue.test.js) | 6462 | 5 |
 | [tests/ro-axe-swing-art.test.js](../../tests/ro-axe-swing-art.test.js) | 4947 | 4 |
 | [tests/ro-bag-loot.test.js](../../tests/ro-bag-loot.test.js) | 6560 | 5 |
-| [tests/ro-beginner-field.test.js](../../tests/ro-beginner-field.test.js) | 3387 | 5 |
+| [tests/ro-beginner-field.test.js](../../tests/ro-beginner-field.test.js) | 3371 | 5 |
 | [tests/ro-biolab.test.js](../../tests/ro-biolab.test.js) | 3003 | 6 |
 | [tests/ro-body-contact-art.test.js](../../tests/ro-body-contact-art.test.js) | 3504 | 9 |
 | [tests/ro-body-fragments.test.js](../../tests/ro-body-fragments.test.js) | 3340 | 2 |
@@ -922,7 +923,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ro-equipment-target-bonuses.test.js](../../tests/ro-equipment-target-bonuses.test.js) | 5207 | 9 |
 | [tests/ro-expanded-skill-art.test.js](../../tests/ro-expanded-skill-art.test.js) | 3956 | 3 |
 | [tests/ro-expanded-skills.test.js](../../tests/ro-expanded-skills.test.js) | 9410 | 6 |
-| [tests/ro-faceted-geometry.test.js](../../tests/ro-faceted-geometry.test.js) | 8251 | 2 |
+| [tests/ro-faceted-geometry.test.js](../../tests/ro-faceted-geometry.test.js) | 9079 | 2 |
 | [tests/ro-faceted-surface.test.js](../../tests/ro-faceted-surface.test.js) | 6525 | 5 |
 | [tests/ro-fire-impact-art.test.js](../../tests/ro-fire-impact-art.test.js) | 7733 | 4 |
 | [tests/ro-firewall-art.test.js](../../tests/ro-firewall-art.test.js) | 4220 | 2 |
@@ -932,7 +933,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ro-graph-play.test.js](../../tests/ro-graph-play.test.js) | 7267 | 5 |
 | [tests/ro-graph-save.test.js](../../tests/ro-graph-save.test.js) | 5900 | 3 |
 | [tests/ro-grimtooth-dust.test.js](../../tests/ro-grimtooth-dust.test.js) | 2274 | 2 |
-| [tests/ro-ground-area-art.test.js](../../tests/ro-ground-area-art.test.js) | 6281 | 4 |
+| [tests/ro-ground-area-art.test.js](../../tests/ro-ground-area-art.test.js) | 6839 | 5 |
 | [tests/ro-ground-lifetime.test.js](../../tests/ro-ground-lifetime.test.js) | 2443 | 4 |
 | [tests/ro-hit-flash.test.js](../../tests/ro-hit-flash.test.js) | 1870 | 3 |
 | [tests/ro-horde-density.test.js](../../tests/ro-horde-density.test.js) | 5528 | 4 |
@@ -952,7 +953,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ro-mount-toggle.test.js](../../tests/ro-mount-toggle.test.js) | 1160 | 4 |
 | [tests/ro-mvp-domains.test.js](../../tests/ro-mvp-domains.test.js) | 3013 | 7 |
 | [tests/ro-mvp-impact-art.test.js](../../tests/ro-mvp-impact-art.test.js) | 5825 | 5 |
-| [tests/ro-mvp-pressure.test.js](../../tests/ro-mvp-pressure.test.js) | 4009 | 4 |
+| [tests/ro-mvp-pressure.test.js](../../tests/ro-mvp-pressure.test.js) | 5833 | 4 |
 | [tests/ro-mvp-rewards.test.js](../../tests/ro-mvp-rewards.test.js) | 3481 | 5 |
 | [tests/ro-native-black-background.test.js](../../tests/ro-native-black-background.test.js) | 2511 | 5 |
 | [tests/ro-native-combat-update.test.js](../../tests/ro-native-combat-update.test.js) | 9701 | 11 |
@@ -993,7 +994,7 @@ Resumo de `src/assets/`; bytes de arquivo não equivalem a memória decodificada
 | [tests/ro-skill-release.test.js](../../tests/ro-skill-release.test.js) | 2201 | 3 |
 | [tests/ro-skill-shortcuts.test.js](../../tests/ro-skill-shortcuts.test.js) | 1128 | 1 |
 | [tests/ro-snow-village.test.js](../../tests/ro-snow-village.test.js) | 2411 | 4 |
-| [tests/ro-solid-hit-art.test.js](../../tests/ro-solid-hit-art.test.js) | 5449 | 4 |
+| [tests/ro-solid-hit-art.test.js](../../tests/ro-solid-hit-art.test.js) | 3131 | 3 |
 | [tests/ro-sp-recovery.test.js](../../tests/ro-sp-recovery.test.js) | 1160 | 4 |
 | [tests/ro-survivor-balance.test.js](../../tests/ro-survivor-balance.test.js) | 6046 | 8 |
 | [tests/ro-terrain-relief.test.js](../../tests/ro-terrain-relief.test.js) | 5771 | 6 |

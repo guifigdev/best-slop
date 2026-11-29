@@ -11,7 +11,9 @@ export function setRoDifficulty(game,key){
  for(const enemy of game.units.filter(u=>u.bonkEnemy&&u.alive)){
   const health=enemy.maxHp>0?enemy.hp/enemy.maxHp:1;
   enemy.maxHp=Math.max(1,Math.round(enemy.maxHp*next.hp/previous.hp));enemy.hp=enemy.maxHp*health;
-  enemy.speed*=next.speed/previous.speed;
+  const speedRatio=next.speed/previous.speed;
+  enemy.speed*=speedRatio;
+  if(Number.isFinite(enemy.roMvpSpeedLimit))enemy.roMvpSpeedLimit*=speedRatio;
  }
  game.options.bonkDifficulty=key;return true;
 }

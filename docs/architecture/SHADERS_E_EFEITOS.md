@@ -116,4 +116,4 @@ Uma matriz de instância ocupa 64 bytes. Reenviar 4.096 matrizes a 60 Hz represe
 
 Melhorar o visual não exige aumentar tudo. Trajetória correta, contato, silhueta e timing costumam valer mais que uma nuvem maior de partículas. O plano de desempenho protege esses elementos e reduz primeiro trabalho redundante/invisível.
 
-O rastro da espada cobre a lâmina inteira em poses espaçadas ao longo do golpe e perde opacidade durante a recuperação. As duas câmeras usam seus lotes já existentes. Equipamentos no chão usam os ícones. As cartas indicam raridade no próprio modelo e no rótulo. Baús e altares têm um halo baixo e discreto, com indicação de interação ao aproximar.
+As duas câmeras reutilizam os lotes de efeitos para as poses recentes da arma, com mais contraste na extremidade. Pulsos de área compactos usam o lote de áreas no ponto de impacto e compartilham seu limite de renderização. Reações de cada alvo permanecem vinculadas ao impacto correspondente. Equipamentos no chão usam os ícones. As cartas indicam raridade no próprio modelo e no rótulo. Baús e altares têm um halo baixo e discreto, com indicação de interação ao aproximar.

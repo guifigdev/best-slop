@@ -5,8 +5,8 @@ function setup(lineage='dragonknight'){const g=new Game(12,{mode:'bonk',bonkWorl
 test('Prontera uses native entry HP and attack, native pursuit ratios and fixed requirements independent of hero level',()=>{
  for(const [key,native]of Object.entries(RO_BEGINNER_MONSTERS)){const budget=roSurvivorEnemyBudget({key,regionKey:'prontera'});assert.equal(budget.hp,native.hp);assert.equal(budget.damage,native.damage);assert.equal(budget.level,native.level);assert.equal(budget.speed,5*.15/(1/native.speed));assert.deepEqual(budget,roSurvivorEnemyBudget({key,regionKey:'prontera',progress:20,elapsed:900,level:150}));assert.ok(roSurvivorEnemyBudget({key,regionKey:'prontera',difficulty:'easy'}).hp<budget.hp);}
 });
-test('the entry rule does not weaken MVPs, guardians, elites, later regions or the Endless Tower',()=>{
- for(const extra of [{boss:true},{guardian:true},{elite:true},{activity:'tower'},{regionKey:'payon-forest'}]){const options={key:'poring',regionKey:'prontera',...extra},budget=roSurvivorEnemyBudget(options),normal=roSurvivorEnemyBudget({...options,regionKey:'payon-forest'});assert.deepEqual(budget,normal);assert.equal(budget.beginner,undefined);}
+test('native beginner-monster rules stay separate from guardians, elites, later regions and the Endless Tower',()=>{
+ for(const extra of [{guardian:true},{elite:true},{activity:'tower'},{regionKey:'payon-forest'}]){const options={key:'poring',regionKey:'prontera',...extra},budget=roSurvivorEnemyBudget(options),normal=roSurvivorEnemyBudget({...options,regionKey:'payon-forest'});assert.deepEqual(budget,normal);assert.equal(budget.beginner,undefined);}
  assert.equal(roHordeSpawnPlan({regionKey:'prontera'}).elite,false);assert.equal(roHordeSpawnPlan({regionKey:'payon-forest'}).elite,true);
 });
 test('a real new adventure keeps its populated field but every initial and subsequent ordinary spawn is a beginner creature',()=>{

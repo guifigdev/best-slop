@@ -32,11 +32,14 @@ export function roGroundAreas(state,time=state?.time||0){
  }
  const impacts=effects.filter(e=>e.bonk&&e.type==='bossImpact'&&time-e.time>=0&&time-e.time<(e.duration||.7)).slice(-B.impacts).map(e=>({...e,id:'impact:'+e.id,progress:1,opacity:.38*(1-clamp((time-e.time)/(e.duration||.7),0,1)),color:0xffac59,enemy:true}));
  const zones=(b.roSkillZones||[]).filter(z=>z.until>elapsed&&!['mg_firewall','wz_icewall'].includes(z.key)&&!isRoArrowRainSkill(z.key)).slice(-B.friendly).map(z=>({...z,id:'zone:'+z.id,shape:'circle',progress:clamp((elapsed-(z.until-(z.weapon?.mechanics?.duration||6)))/Math.max(1,z.weapon?.mechanics?.duration||6),0,1),opacity:.09,color:friendlyColors[z.weapon?.element]||friendlyColors.arcane,enemy:false}));
- const pulses=effects.filter(e=>e.bonk&&e.type==='abilityPulse'&&e.target==null&&!['mg_firewall','wz_icewall','rollingcutter','axetornado','gc_counterslash','gc_crossimpact'].includes(e.skillKey)&&!roFireImpactHandles(e)&&!isRoArrowRainSkill(e.skillKey)&&e.radius>=1.2&&time-e.time>=0&&time-e.time<(e.duration||.55)&&!zones.some(z=>e.skillKey&&z.key===e.skillKey&&Math.hypot(z.x-e.x,z.z-e.z)<2)).slice(-Math.max(0,B.friendly-zones.length)).map(e=>({...e,id:'spell:'+e.id,shape:'circle',progress:clamp((time-e.time)/(e.duration||.55),0,1),opacity:.11*(1-clamp((time-e.time)/(e.duration||.55),0,1)),color:friendlyColors[e.element||RO_SKILLS[e.skillKey]?.element]||friendlyColors.physical,enemy:false}));
+ const pulseSlots=B.friendly-zones.length;
+ const pulses=pulseSlots>0?effects.filter(e=>roGroundPulse(e)&&time-e.time>=0&&time-e.time<(e.duration||.55)&&!zones.some(z=>e.skillKey&&z.key===e.skillKey&&Math.hypot(z.x-e.x,z.z-e.z)<2)).slice(-pulseSlots).map(e=>({...e,id:'spell:'+e.id,shape:'circle',progress:clamp((time-e.time)/(e.duration||.55),0,1),opacity:(e.radius<1.2?.24:.11)*(1-clamp((time-e.time)/(e.duration||.55),0,1)),color:friendlyColors[e.element||RO_SKILLS[e.skillKey]?.element]||friendlyColors.physical,enemy:false})):[];
  return [...enemy,...impacts,...zones,...pulses].slice(0,B.areas);
 }
 
-export function roGroundAreaHandles(event,state){return state?.options?.mode==='bonk'&&!!event?.bonk&&(['bossDanger','bossImpact'].includes(event.type)||event.type==='abilityPulse'&&event.radius>=1.2);}
+const roGroundPulse=e=>!!e?.bonk&&e.type==='abilityPulse'&&e.target==null&&!['mg_firewall','wz_icewall','rollingcutter','axetornado','gc_counterslash','gc_crossimpact'].includes(e.skillKey)&&!roFireImpactHandles(e)&&!isRoArrowRainSkill(e.skillKey)&&Number.isFinite(e.radius)&&(e.radius>=1.2||e.radius>0&&!!e.skillKey);
+
+export function roGroundAreaHandles(event,state){return state?.options?.mode==='bonk'&&!!event?.bonk&&(['bossDanger','bossImpact'].includes(event.type)||roGroundPulse(event));}
 
 const vertexShader=`attribute float areaIndex;varying vec2 vGround;varying float vArea;void main(){vGround=position.xz;vArea=areaIndex;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
 const fragmentShader=`uniform float areaTime;uniform vec4 areaOrigin[${B.areas}];uniform vec4 areaShape[${B.areas}];uniform vec4 areaStyle[${B.areas}];uniform vec3 areaColor[${B.areas}];varying vec2 vGround;varying float vArea;

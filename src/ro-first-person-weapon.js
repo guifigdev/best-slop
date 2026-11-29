@@ -1,5 +1,6 @@
 import {roVoxelWeapon,roHeldWeaponKey} from './ro-voxel-weapons.js';
 import * as T from 'three';
+import {roWeaponGhostSections,roWeaponGhostAlpha,roWeaponGhostTail,RO_WEAPON_GHOST_LIMIT} from './ro-weapon-ghost.js';
 import {roEquippedWeaponModel,roEquippedOffhandModel} from '../shared/ro-equipped-weapon.js';
 import {BONK_WEAPONS} from '../shared/bonk-catalog.js';
 export const RO_FIRST_PERSON_WEAPON_BUDGET=Object.freeze({parts:2048,drawCalls:1,lights:0});
@@ -24,14 +25,16 @@ export function createRoFirstPersonWeapon({scene}){
  };
  material.customProgramCacheKey=()=> 'ro-first-person-weapon-afterimages';
  const mesh=new T.InstancedMesh(geometry,material,B.parts);mesh.name='ro-first-person-voxel-weapon';mesh.count=0;mesh.renderOrder=1000;mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=false;weaponScene.add(mesh);
- const root=new T.Object3D(),part=new T.Object3D(),local=new T.Matrix4(),world=new T.Matrix4(),tint=new T.Color(),from=new T.Vector3(),to=new T.Vector3(),up=new T.Vector3(0,1,0);const bladeProfiles=new Map();let ghostParts=0,currentUnit=null;let kind=null,disposed=false,lastPose=null;
- function box(x,y,z,w,h,d,c,rz=0,alpha=1){if(mesh.count>=B.parts)return;part.position.set(x,y,z);part.rotation.set(0,0,rz);part.scale.set(w,h,d);part.updateMatrix();world.multiplyMatrices(local,part.matrix);mesh.setMatrixAt(mesh.count,world);ghostAlpha.setX(mesh.count,typeof alpha==='number'?alpha:1);mesh.setColorAt(mesh.count++,tint.setHex(c));}
+ const root=new T.Object3D(),part=new T.Object3D(),local=new T.Matrix4(),world=new T.Matrix4(),tint=new T.Color(),from=new T.Vector3(),to=new T.Vector3(),up=new T.Vector3(0,1,0);const heldProfiles=new Map();let recording=null,ghostParts=0,currentUnit=null;let kind=null,disposed=false,lastPose=null;
+ function box(x,y,z,w,h,d,c,rz=0,alpha=1){if(recording)recording.push([x,y,z,w,h,d,c]);if(mesh.count>=B.parts)return;part.position.set(x,y,z);part.rotation.set(0,0,rz);part.scale.set(w,h,d);part.updateMatrix();world.multiplyMatrices(local,part.matrix);mesh.setMatrixAt(mesh.count,world);ghostAlpha.setX(mesh.count,typeof alpha==='number'?alpha:1);mesh.setColorAt(mesh.count++,tint.setHex(c));}
  function line(a,b,w,c,alpha=1){if(mesh.count>=B.parts)return;from.set(...a);to.set(...b).sub(from);const length=to.length();if(length<1e-5)return;part.position.copy(from).addScaledVector(to,.5);part.quaternion.setFromUnitVectors(up,to.normalize());part.scale.set(w,length,w);part.updateMatrix();world.multiplyMatrices(local,part.matrix);mesh.setMatrixAt(mesh.count,world);ghostAlpha.setX(mesh.count,typeof alpha==='number'?alpha:1);mesh.setColorAt(mesh.count++,tint.setHex(c));}
  const skin=0xdab38e,cloth=0x3f685b,leather=0x644532,steel=0xb8cad1,edge=0xe9f3ef,gold=0xc6a067;
  function hand(x,y,z,side=1){
+  const held=recording;recording=null;
   box(x,y-.16,z+.09,.105,.23,.125,cloth,side*.10);box(x,y-.085,z+.035,.12,.085,.14,leather);box(x,y-.078,z-.04,.10,.012,.012,0xa18255);for(let i=-1;i<=1;i++)box(x+i*.027,y-.10,z-.042,.009,.012,.01,0xd6ba87);
   box(x,y-.005,z,.105,.105,.10,skin);box(x-side*.059,y+.015,z-.012,.037,.062,.065,0xc99770,side*.35);box(x-side*.064,y+.045,z-.039,.033,.034,.035,0xeac5a0);
   for(let i=0;i<4;i++){const xx=x-.043+i*.028,yy=y+.035-Math.abs(i-1.5)*.008;box(xx,yy,z-.035,.024,.043,.045,0xe5bd95);box(xx,yy-.012,z-.060,.023,.027,.024,0xce9c74);box(xx,yy+.015,z-.046,.019,.012,.018,0xf0cfa9);}
+  recording=held;
  }
  function weapon(type,side=1){
   const itemKey=roHeldWeaponKey(currentUnit,side===1?'weapon':'offhand')||(side===-1&&['katar','fists','knuckle'].includes(type)?roHeldWeaponKey(currentUnit):null),model=roVoxelWeapon(itemKey);
@@ -43,7 +46,7 @@ export function createRoFirstPersonWeapon({scene}){
    for(let i=-3;i<=3;i++)box(-.23,i*.017,-.17,.059,.013,.052,i%2?0x432d23:0x674630);
    for(const tip of shape.tips)box(...tip,.05,.043,.047,0xd4bd87);
    for(const tip of shape.tips)line(tip,shape.nock,.005,0xe5dac1);hand(-.20,-.025,pull+.012);
-   if(lastPose.arrowVisible){box(-.23,0,pull-.325,.011,.011,.65,0x98683b);box(-.23,0,pull-.665,.029,.022,.07,steel);box(...shape.arrowTip,.014,.014,.04,edge);box(-.23,0,pull-.05,.055,.008,.07,0xe4d9b9);box(-.23,0,pull-.05,.008,.055,.07,0xe4d9b9);}return;
+   if(lastPose.arrowVisible){const held=recording;recording=null;box(-.23,0,pull-.325,.011,.011,.65,0x98683b);box(-.23,0,pull-.665,.029,.022,.07,steel);box(...shape.arrowTip,.014,.014,.04,edge);box(-.23,0,pull-.05,.055,.008,.07,0xe4d9b9);box(-.23,0,pull-.05,.008,.055,.07,0xe4d9b9);recording=held;}return;
   }
   if(model){for(const p of model.parts)box(x+p[0]*.55,-.04+p[1]*.55,.015+p[2]*.55,p[3]*.55,p[4]*.55,p[5]*.55,p[6]);return;}
   if(type==='book'){box(x,.09,-.06,.38,.35,.1,0x70465c);box(x,.10,-.12,.32,.29,.035,0xf0dfac);box(x,.1,-.145,.035,.17,.015,gold);box(x,.1,-.145,.17,.035,.015,gold);return;}
@@ -80,29 +83,48 @@ export function createRoFirstPersonWeapon({scene}){
   local.multiplyMatrices(camera.matrixWorld,root.matrix);
  }
 
- function bladeProfile(){
-  const key=roHeldWeaponKey(currentUnit)||kind;
-  if(bladeProfiles.has(key))return bladeProfiles.get(key);
-  const model=roVoxelWeapon(roHeldWeaponKey(currentUnit)),shape=model?.parts;
-  const top=shape?Math.max(...shape.map(p=>p[1]+p[4]/2))*.55-.04:kind==='greatsword'?.65:.55;
-  const bottom=shape?Math.min(.09,top*.23):.12;
-  const length=(top-bottom)/3,profile=[];
-  for(let i=0;i<3;i++)profile.push([.06,bottom+(i+.5)*length,.012,i===2?.075:.118,length,.063,i===1?0xe7f4ff:0x99bfdf]);
-  bladeProfiles.set(key,profile);
-  return profile;
+ function profileKey(type,side){
+  return (roHeldWeaponKey(currentUnit,side===1?'weapon':'offhand')||type)+':'+side;
  }
 
- function sweepGhost(camera,bob){
+ function drawHeld(type,side=1){
+  const key=profileKey(type,side);
+  if(!heldProfiles.has(key))recording=[];
+  weapon(type,side);
+  if(recording){heldProfiles.set(key,roWeaponGhostSections(recording));recording=null;}
+ }
+
+ function offhandGrip(p,camera,bob,off){
+  grip(p,camera,bob,false);
+  root.position.x=-.37;
+  root.rotation.z=off==='shield'?.10:p.swing*.55;
+  root.updateMatrix();
+  local.multiplyMatrices(camera.matrixWorld,root.matrix);
+ }
+
+ function sweepGhost(camera,bob,off,paired,magic){
   const p=lastPose;
-  if(!p.duration||p.charging||!['sword','greatsword'].includes(kind))return;
-  const tail=Math.max(.26,p.duration*.84),profile=bladeProfile();
-  for(let i=6;i>=0;i--){
-   const age=p.duration*(.09+i*.13),lag=p.age-age;
-   if(lag<.016||lag>=tail)continue;
-   grip({...p,age,active:true,swing:Math.sin(age/p.duration*Math.PI),recoil:Math.exp(-age*10)},camera,bob,false);
-   const alpha=.73*(1-lag/tail)**1.22;
-   for(const part of profile)box(...part,0,alpha);
-   ghostParts+=profile.length;
+  if(!p.duration||p.charging||p.age<0)return;
+  const tail=roWeaponGhostTail(p.duration);
+  if(p.age>=p.duration+tail)return;
+  const main=heldProfiles.get(profileKey(kind,1))||[],left=off!=='shield'&&(off||paired)?heldProfiles.get(profileKey(off||kind,-1))||[]:[];
+  const slices=main.length+left.length;
+  if(!slices)return;
+  const budget=Math.floor(RO_WEAPON_GHOST_LIMIT/slices),poses=[];
+  for(let i=7;i>=0;i--){
+   const age=p.duration*(.075+i*.12),lag=p.age-age;
+   if(lag>=.015&&lag<tail)poses.push({age,lag});
+  }
+  for(const [i,{age,lag}] of poses.entries()){
+   if(poses.length>budget&&Math.floor(i*budget/poses.length)===Math.floor((i-1)*budget/poses.length))continue;
+   const pose={...p,age,active:true,swing:Math.sin(age/p.duration*Math.PI),recoil:Math.exp(-age*10)},alpha=roWeaponGhostAlpha(lag,tail);
+   grip(pose,camera,bob,magic);
+   for(const [x,y,z,w,h,d,tint] of main)box(x,y,z,w*1.36,h*1.04,d*1.44,tint,0,alpha);
+   if(left.length){
+    offhandGrip(pose,camera,bob,off);
+    for(const [x,y,z,w,h,d,tint] of left)box(x,y,z,w*1.36,h*1.04,d*1.44,tint,0,alpha);
+   }
+   ghostParts+=slices;
   }
  }
 
@@ -116,8 +138,8 @@ export function createRoFirstPersonWeapon({scene}){
  }
  return{mesh,render(renderer,camera){if(disposed||!mesh.count)return;const auto=renderer.autoClear,reset=renderer.info?.autoReset;try{renderer.autoClear=false;if(renderer.info)renderer.info.autoReset=false;renderer.clearDepth();renderer.render(weaponScene,camera);}finally{renderer.autoClear=auto;if(renderer.info)renderer.info.autoReset=reset;}},update(state,unit,time,camera,{enabled=false,blend=1}={}){mesh.count=0;ghostParts=0;if(disposed||!enabled||!unit?.alive||state?.options?.mode!=='bonk'||blend<.85)return;currentUnit=unit;kind=roFirstPersonWeaponKind(unit);const bob=unit.moving?Math.sin(time*8)*.008:Math.sin(time*1.8)*.002;
   lastPose=roFirstPersonAttackPose(unit,state.effects,time,state.bonk?.elapsed??time);if(unit.roMining){const cycle=((state.bonk.elapsed-unit.roMining.started)*1.7)%1;lastPose={active:true,swing:Math.sin(cycle*Math.PI),recoil:0,skill:false,charging:false};}const magic=['staff','rod','crossstaff','book','flask'].includes(kind);
-  grip(lastPose,camera,bob,magic);weapon(kind);
-  const off=roEquippedOffhandModel(unit),paired=kind==='katar'||kind==='fists'||kind==='knuckle';if(!unit.roMining&&(off||paired)){root.position.x=-.37;root.rotation.z=(off==='shield'?.10:lastPose.swing*.55);root.updateMatrix();local.multiplyMatrices(camera.matrixWorld,root.matrix);weapon(off||kind,-1);}
-  sweepGhost(camera,bob);spellFeedback(time,camera);ghostAlpha.needsUpdate=true;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+  grip(lastPose,camera,bob,magic);drawHeld(kind);
+  const off=roEquippedOffhandModel(unit),paired=kind==='katar'||kind==='fists'||kind==='knuckle';if(!unit.roMining&&(off||paired)){offhandGrip(lastPose,camera,bob,off);drawHeld(off||kind,-1);}
+  sweepGhost(camera,bob,off,paired,magic);spellFeedback(time,camera);ghostAlpha.needsUpdate=true;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
  },stats:()=>({visible:mesh.count>0,weapon:kind,ghostParts,parts:mesh.count,drawCalls:mesh.count?1:0,attack:!!lastPose?.active,casting:!!lastPose?.charging,skill:lastPose?.key||null}),reset(){mesh.count=0;kind=null;lastPose=null;},dispose(){if(disposed)return;disposed=true;mesh.removeFromParent();mesh.dispose();geometry.dispose();material.dispose();}};
 }

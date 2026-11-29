@@ -59,7 +59,7 @@ A velocidade de referência do jogador é cinco unidades/s; atrasos por célula 
 
 O orçamento geral declara até 280 inimigos vivos, 220 projéteis e 420 pickups. Isso é limite técnico; a quantidade de monstros de cada região depende também de encontro, tempo, progressão e dificuldade. Aumentar o teto não garante densidade constante e pode expor picos de CPU.
 
-MVPs possuem perfis próprios, avisos, ataques, fases e invocações. Suas escalas devem vir das regras de dificuldade/progressão; arte maior sozinha não aumenta força. A região inicial conserva um tratamento de introdução, enquanto monstros e MVPs posteriores pressionam mais.
+MVPs possuem perfis próprios, avisos, ataques, fases e invocações. Suas escalas devem vir das regras de dificuldade/progressão; arte maior sozinha não aumenta força. A região inicial conserva um tratamento de introdução, enquanto monstros e MVPs posteriores pressionam mais. Os MVPs de Prontera, Floresta de Payon e Porto de Alberta usam o maior nível da equipe ao nascer. Têm vida inicial menor, perseguição limitada e largam a caça ao perder o alvo. O HP fica fixo durante cada encontro.
 
 Áreas de dano, contato corpo a corpo, posição de origem e alcance de skill devem compartilhar helpers de geometria. O raio usado pelo preview deve corresponder ao dano. O tamanho de uma animação importada nunca deve ser usado diretamente como raio de armadilha.
 

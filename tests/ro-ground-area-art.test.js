@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {roAttackArtHandles} from '../src/ro-attack-art.js';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {insideBossPattern} from '../shared/boss-patterns.js';
@@ -38,4 +39,15 @@ test('large boss attacks retain priority over friendly effects and obey the fixe
 
 test('the cached surface compacts outside-camera areas, resets on world changes and disposes both resources once',()=>{
  const parent=new T.Group(),art=createRoGroundAreaArt({parent}),s=state([{x:0,z:0,shape:'circle',radius:4},{x:200,z:0,shape:'circle',radius:4}]),camera=new T.PerspectiveCamera(50,1,.1,100);camera.position.set(0,15,25);camera.lookAt(0,0,0);camera.updateMatrixWorld();art.update(s,1);const mesh=art.root.children[0];art.cull(camera);assert.equal(art.stats().visible,1);assert.equal(art.stats().culled,1);art.update(s,1.1);art.cull(camera);assert.equal(art.root.children[0],mesh);art.reset();assert.equal(art.stats().vertices,0);assert.equal(art.stats().cache,0);assert.equal(art.root.visible,false);let geometry=0,material=0;mesh.geometry.addEventListener('dispose',()=>geometry++);mesh.material.addEventListener('dispose',()=>material++);art.dispose();art.dispose();assert.deepEqual([geometry,material],[1,1]);assert.equal(parent.children.length,0);assert.equal(art.stats().disposed,true);
+});
+
+test('compact skill areas share the existing batch while target echoes stay off the terrain',()=>{
+ const pulse={type:'abilityPulse',bonk:true,radius:2.6,skillKey:'ed_diamondstorm',x:3,z:4,time:0,duration:.7};
+ const targeted={...pulse,id:1,target:17},compact={...pulse,id:2,x:9,radius:.9};
+ const s=state([]);s.effects=[targeted,compact];
+ assert.equal(roGroundAreaHandles(targeted,s),false);
+ assert.equal(roGroundAreaHandles(compact,s),true);
+ assert.equal(roAttackArtHandles(compact,{bonkHero:true}),false);
+ assert.deepEqual(roGroundAreas(s,.2).map(({x,z,radius})=>[x,z,radius]),[[9,4,.9]]);
+ const art=createRoGroundAreaArt({parent:new T.Group()});try{art.update(s,.2);assert.equal(art.stats().visible,1);assert.equal(art.stats().drawCalls,1);}finally{art.dispose();}
 });

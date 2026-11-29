@@ -102,3 +102,5 @@ Testes de arrays finitos, budgets, cache e dispose são necessários. O julgamen
 ### Patas de Fabre e Luneto
 
 As patas são pequenas partes esculpidas na malha do corpo. A conversão facetada conserva as dimensões aplicadas à geometria, inclusive em malhas animadas. Ao morrer, Fabre e Luneto perdem o corpo em até 0,25 s, com voxels se soltando durante a inclinação. O perfil de colisão segue o catálogo físico já existente.
+
+O chanfro de modelos voxel usa a geometria de cada escultura. Arestas e vértices em contato com outro bloco ficam quadrados. Lotes de caixas de cenário sem informação de vizinhança mantêm a geometria original. A copa usa os próprios voxels para determinar as arestas livres e continua instanciada.

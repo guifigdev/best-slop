@@ -45,9 +45,98 @@ export function roFacetedBoxGeometry(width=1,height=1,depth=1,chamfer=RO_FACETED
  const out=builder();appendBox(out,{width,height,depth,chamfer,faces,color});return out.finish({chamfer:roChamferAmount(chamfer),sourceTriangles:12});
 }
 
+const voxelEdgePlans=new WeakMap(),EDGE_EPS=1e-6;
+const voxelEdges=Array.from({length:3},(_,free)=>[-1,1].flatMap(sa=>[-1,1].map(sb=>({free,a:(free+1)%3,b:(free+2)%3,sa,sb})))).flat();
+const edgeBit=(free,sa,sb)=>1<<(free*4+(sa>0?2:0)+(sb>0?1:0));
+
+function voxelEdgePlan(parts){
+ if(voxelEdgePlans.has(parts))return voxelEdgePlans.get(parts);
+ const bounds=parts.map(p=>[p.slice(0,3).map((v,i)=>v-p[i+3]/2),p.slice(0,3).map((v,i)=>v+p[i+3]/2)]),masks=new Uint16Array(bounds.length);
+ for(const [i,[lo,hi]] of bounds.entries()){
+  let open=0xfff;
+  for(const [j,[min,max]] of bounds.entries()){
+   if(i===j||!open||lo[0]>max[0]+EDGE_EPS||lo[1]>max[1]+EDGE_EPS||lo[2]>max[2]+EDGE_EPS||hi[0]<min[0]-EDGE_EPS||hi[1]<min[1]-EDGE_EPS||hi[2]<min[2]-EDGE_EPS)continue;
+   // Even a shared endpoint belongs to the join and stays square.
+   for(const {free,a,b,sa,sb} of voxelEdges){
+    const bit=edgeBit(free,sa,sb);
+    if(!(open&bit))continue;
+    const x=sa<0?lo[a]:hi[a],y=sb<0?lo[b]:hi[b];
+    if(min[a]<=x+EDGE_EPS&&max[a]>=x-EDGE_EPS&&min[b]<=y+EDGE_EPS&&max[b]>=y-EDGE_EPS)open&=~bit;
+   }
+  }
+  masks[i]=open;
+ }
+ voxelEdgePlans.set(parts,masks);
+ return masks;
+}
+
+function appendConnectedVoxel(out,p,chamfer,faces,freeEdges){
+ const parameters={x:p[0],y:p[1],z:p[2],width:p[3],height:p[4],depth:p[5],color:p[6],chamfer,faces};
+ const exposed=(axis,side)=>faces[faceIndex(axis,side)]!==false;
+ const outer=voxelEdges.filter(({a,b,sa,sb})=>exposed(a,sa)&&exposed(b,sb));
+ const edges=outer.filter(({free,sa,sb})=>freeEdges&edgeBit(free,sa,sb));
+ if(!chamfer||!edges.length||edges.length===outer.length){
+  appendBox(out,edges.length?parameters:{...parameters,chamfer:0});
+  return;
+ }
+ const half=p.slice(3,6).map(v=>dimension(v)/2),radius=Math.min(...half)*.5*chamfer;
+ let polygons=[];
+ for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+  const u=(axis+1)%3,v=(axis+2)%3,n=[0,0,0];n[axis]=sign;
+  const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{
+   const point=[0,0,0];point[axis]=sign*half[axis];point[u]=a*half[u];point[v]=b*half[v];
+   return point;
+  });
+  polygons.push({points,n,visible:exposed(axis,sign)});
+ }
+ function clip(n,limit){
+  const cap=[],next=[],value=point=>point.reduce((sum,v,i)=>sum+v*n[i],-limit);
+  for(const polygon of polygons){
+   const result=[];
+   for(let i=0;i<polygon.points.length;i++){
+    const a=polygon.points[i],b=polygon.points[(i+1)%polygon.points.length],da=value(a),db=value(b);
+    if(da<=EDGE_EPS)result.push(a);
+    if((da<-EDGE_EPS&&db>EDGE_EPS)||(da>EDGE_EPS&&db<-EDGE_EPS)){
+     const t=da/(da-db),q=a.map((v,k)=>v+(b[k]-v)*t);
+     result.push(q);cap.push(q);
+    }else if(Math.abs(da)<=EDGE_EPS)cap.push(a);
+   }
+   if(result.length>=3)next.push({...polygon,points:result});
+  }
+  const rim=cap.filter((q,i)=>cap.findIndex(v=>v.every((c,k)=>Math.abs(c-q[k])<EDGE_EPS))===i);
+  if(rim.length>=3){
+   const center=new T.Vector3();
+   for(const point of rim)center.add(new T.Vector3(...point));
+   center.divideScalar(rim.length);
+   const normal=new T.Vector3(...n).normalize(),u=new T.Vector3(...rim[0]).sub(center).normalize(),v=new T.Vector3().crossVectors(normal,u);
+   const angle=point=>{const d=new T.Vector3(...point).sub(center);return Math.atan2(d.dot(v),d.dot(u));};
+   rim.sort((a,b)=>angle(a)-angle(b));
+   next.push({points:rim,n,visible:true});
+  }
+  polygons=next;
+ }
+ for(const {a,b,sa,sb} of edges){const n=[0,0,0];n[a]=sa;n[b]=sb;clip(n,half[a]+half[b]-radius);}
+ const cut=(axis,signs)=>edges.some(({free,a,b,sa,sb})=>free===axis&&sa===signs[a]&&sb===signs[b]);
+ for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+  const signs=[x,y,z];
+  if([0,1,2].every(axis=>cut(axis,signs)))clip(signs,half[0]+half[1]+half[2]-radius*2);
+ }
+ for(const {points,n,visible} of polygons)if(visible){
+  const unique=points.filter((q,i)=>points.findIndex(v=>v.every((c,k)=>Math.abs(c-q[k])<EDGE_EPS))===i);
+  if(unique.length<3)continue;
+  // Drop redundant points on a straight edge before fan triangulation.
+  const corners=unique.filter((b,i)=>{
+   const a=unique[(i+unique.length-1)%unique.length],c=unique[(i+1)%unique.length];
+   return new T.Vector3().crossVectors(new T.Vector3(...b).sub(new T.Vector3(...a)),new T.Vector3(...c).sub(new T.Vector3(...b))).lengthSq()>1e-16;
+  });
+  out.polygon(corners.map(q=>q.map((v,i)=>v+p[i])),n,p[6]);
+ }
+}
+
 /** One owned geometry for an authored set of boxes; no extra draw calls. */
 export function roFacetedVoxelGeometry(parts,{chamfer=RO_FACETED_DEFAULT,exposedFaces=null}={}){
- const out=builder();parts.forEach((p,index)=>appendBox(out,{x:p[0],y:p[1],z:p[2],width:p[3],height:p[4],depth:p[5],color:p[6],chamfer,faces:exposedFaces?.[index]||ALL_FACES}));
+ const out=builder(),amount=roChamferAmount(chamfer),edges=amount?voxelEdgePlan(parts):null;
+ parts.forEach((p,index)=>appendConnectedVoxel(out,p,amount,exposedFaces?.[index]||ALL_FACES,edges?.[index]??0));
  const g=out.finish({chamfer:roChamferAmount(chamfer),sourceTriangles:parts.length*12});g.userData.shellTriangles=g.userData.triangles;return g;
 }
 

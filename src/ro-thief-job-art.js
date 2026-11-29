@@ -54,6 +54,7 @@ export function roThiefJobSpec(key,itemKey=null){
   for(const side of [-1,1]){for(let row=-2;row<=2;row++){const w=3.3-Math.abs(row)*.6;b(side*2.6,32.25+row*.52,4.05,w,.6,.85,0x906748);}b(side*2.6,32.25,4.6,2,1.8,.35,0xc6ae88);b(side*2.9,32.7,4.84,.7,.7,.18,0xeee2c7);}b(0,32.25,4.45,1.8,.4,.4,bronze);
   for(let lock=0;lock<11;lock++){const x=(lock-5)*.9,height=2.8+(lock%3)*.8;for(let row=0;row<Math.ceil(height);row++)b(x+(row*.13)*(lock%2?1:-1),34.1+row*.72,-.25+(lock%3)*.6,1.1-row*.16,.95,1.4,lock%3===0?0xc9663e:hair);}
  }
+ const heldWeaponParts=[];
  // Two independent shoulder/forearm/weapon groups are baked only once.
  for(const side of [-1,1]){
   const start=parts.length,pivot=[side*5.6*P,21*P,0];
@@ -70,8 +71,9 @@ export function roThiefJobSpec(key,itemKey=null){
    b(6.5,13.5,3.8,1.1,1.5,3.4,0x704b35);for(let row=0;row<7;row++){const x=6.4-row*.15,y=14+row*.38,z=5.5+row*.72,width=2.5-row*.23;b(x,y,z,width,.62,.9,STEEL);b(x-width*.3,y+.4,z,.35,.25,.85,0xe2e5de);}b(6.5,13.7,5,4,.6,.7,bronze);
   }
   const itemModel=itemKey?roVoxelWeapon(itemKey):null;if(itemModel&&(assassin||side===1)){parts.splice(weaponStart,parts.length-weaponStart,...itemModel.parts.map(p=>[side*6.5*P+p[0],13.5*P-p[2],3.8*P+p[1],p[3],p[5],p[4],p[6]]));}
+  for(let i=weaponStart;i<parts.length;i++)heldWeaponParts.push(i);
   const indices=parts.slice(start).map((_,i)=>start+i);arms.push({key:side===1?'right':'left',side,pivot,indices,parts:indices.map(i=>{const p=parts[i];return[p[0]-pivot[0],p[1]-pivot[1],p[2]-pivot[2],...p.slice(3)];})});
  }
  const indices=arms.flatMap(a=>a.indices),weaponRig={kind:assassin?'dual-katar':'dagger-thrust',job:key,pivot:[0,0,0],indices,parts:indices.map(i=>[...parts[i]]),arms};
- const result=freeze({key,theme:'ragnarok-job',parts,legs,wings:[],weaponRig,fur:SKIN,muzzle:SKIN,height:Math.max(...parts.map(p=>p[1]+p[4]/2)),eyeLine:28.1*P,motion:'humanoid',features,reference:RO_THIEF_ART_SOURCES[key]});cache.set(cacheKey,result);return result;
+ const result=freeze({key,heldWeaponParts,theme:'ragnarok-job',parts,legs,wings:[],weaponRig,fur:SKIN,muzzle:SKIN,height:Math.max(...parts.map(p=>p[1]+p[4]/2)),eyeLine:28.1*P,motion:'humanoid',features,reference:RO_THIEF_ART_SOURCES[key]});cache.set(cacheKey,result);return result;
 }

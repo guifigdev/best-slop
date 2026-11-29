@@ -57,3 +57,22 @@ test('faceted limb geometry respects baked scale and translation',()=>{
   for(const key of ['min','max'])assert.ok(limb.geometry.boundingBox[key].distanceTo(source.boundingBox[key])<1e-6);
  }finally{style.dispose();source.dispose();material.dispose();}
 });
+
+test('face, edge and partial neighbours preserve the voxel seam while other edges are beveled',()=>{
+ const touchingCases=[
+  [[-.5,-.5,0,1,1,1,0xff0000],[.5,.5,0,1,1,1,0x00ff00]],
+  [[-.5,-.5,0,1,1,1,0xff0000],[.25,-.125,0,.5,.25,.5,0x00ff00]],
+ ];
+ for(const parts of touchingCases){
+  const g=voxelShellGeometry(parts,{faceted:true,chamfer:1}),position=g.attributes.position,normal=g.attributes.normal;
+  flatAndFinite(g);
+  let seam=false,outer=false;
+  for(let i=0;i<position.count;i++){
+   if(Math.abs(position.getX(i))<1e-6&&Math.abs(position.getY(i))<1e-6)seam=true;
+   if(position.getX(i)<-.55&&normal.getX(i)<-.2&&normal.getY(i)<-.2)outer=true;
+  }
+  assert.ok(seam,'the neighboring edge remains on its authored coordinates');
+  assert.ok(outer,'the genuinely exposed outline remains faceted');
+  g.dispose();
+ }
+});

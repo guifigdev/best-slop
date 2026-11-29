@@ -34,3 +34,37 @@ test('MVP telegraphs keep safe reaction windows but become quicker and more freq
  for(const difficulty of ['easy','normal','hard']){const normal=results.find(r=>r.difficulty===difficulty&&!r.rage),rage=results.find(r=>r.difficulty===difficulty&&r.rage);assert.ok(rage.windup<normal.windup&&rage.interval<normal.interval);}
  const easy=results.find(r=>r.difficulty==='easy'&&!r.rage),hard=results.find(r=>r.difficulty==='hard'&&!r.rage);assert.ok(easy.windup>hard.windup&&easy.interval>hard.interval);
 });
+
+test('early adventure MVPs use the party level at spawn, without applying the intro budget to the tower',()=>{
+ const base={key:'mistress',boss:true,regionKey:'prontera'},low=roSurvivorEnemyBudget({...base,level:1}),mid=roSurvivorEnemyBudget({...base,level:37}),high=roSurvivorEnemyBudget({...base,level:70}),old=roSurvivorEnemyBudget({key:'mistress',boss:true});
+ assert.equal(low.hp,7200);
+ assert.ok(mid.hp>low.hp&&mid.hp<old.hp*.4);
+ assert.equal(high.hp,old.hp);
+ assert.ok(low.speed<5&&low.roMvpSpeedLimit<5);
+ assert.equal(low.roMvpSight,22);
+ assert.equal(roSurvivorEnemyBudget({...base,activity:'tower'}).roMvpSight,undefined);
+ assert.ok(roSurvivorEnemyBudget({key:'drake',boss:true,regionKey:'alberta',level:10}).roMvpSight>0);
+});
+
+test('Mistress acquires nearby players and gives up beyond the pursuit radius without resetting health',()=>{
+ const g=new Game(617,{mode:'bonk',bonkWorld:'dominion'});g.addPlayer('p','knight');g.command('p',{type:'bkReady'});
+ const u=g.player('p');u.bonkBuild.weapons={};u.bonkSkillSlots=[];u.bonkInvulnerableUntil=Infinity;
+ g.units=[u];g.bonk.map.obstacles=[];g.bonk.spawnAt=Infinity;
+ Object.assign(u,g.bonk.route.bossArena);
+ g.tick(.05);
+ const boss=g.units.find(e=>e.bonkBoss);assert.ok(boss);
+ assert.equal(boss.maxHp,7200);
+ boss.bonkNextSpecial=Infinity;boss.roNativeReadyAt=Infinity;boss.roReinforceReadyAt=Infinity;
+ boss.x=0;boss.z=0;
+ u.x=24;u.z=0;boss.roMvpEngaged=false;
+ g.tick(.05);assert.equal(boss.x,0);
+ u.x=20;g.tick(.05);assert.ok(boss.x>0);assert.ok(boss.roMvpEngaged);
+ boss.roNativeAgilityUntil=Infinity;boss.bonkEnraged=true;
+ const before=boss.x;g.tick(.05);assert.ok(boss.x-before<=boss.roMvpSpeedLimit*.05+1e-8);
+ boss.hp-=123;
+ const hp=boss.hp,last=boss.x;
+ u.x=last+29;g.tick(.05);
+ assert.equal(boss.roMvpEngaged,false);
+ assert.equal(boss.x,last);
+ assert.equal(boss.hp,hp);
+});

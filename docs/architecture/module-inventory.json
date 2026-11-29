@@ -2,7 +2,7 @@
   "schema": 1,
   "description": "Textual inventory; binary assets are summarized by extension, not indexed as modules. Excludes generated build outputs. Imports/exports are approximate, not semantic analysis.",
   "counts": {
-    "src": 358,
+    "src": 359,
     "shared": 220,
     "server": 13,
     "scripts": 46,
@@ -453,7 +453,7 @@
     },
     {
       "path": "src/bonk-world.js",
-      "bytes": 38574,
+      "bytes": 38328,
       "lines": 137,
       "localImports": [
         "shared/bonk-catalog.js",
@@ -2846,8 +2846,8 @@
     },
     {
       "path": "src/ragnarok-job-art.js",
-      "bytes": 21075,
-      "lines": 101,
+      "bytes": 21256,
+      "lines": 103,
       "localImports": [
         "shared/ro-equipped-weapon.js",
         "src/ro-thief-job-art.js",
@@ -3070,7 +3070,7 @@
     },
     {
       "path": "src/ro-attack-art.js",
-      "bytes": 29843,
+      "bytes": 29933,
       "lines": 187,
       "localImports": [
         "shared/ro-arrow-rain.js",
@@ -3554,8 +3554,8 @@
     },
     {
       "path": "src/ro-faceted-geometry.js",
-      "bytes": 15141,
-      "lines": 133,
+      "bytes": 19510,
+      "lines": 222,
       "localImports": [
         "src/ro-faceted-surface.js"
       ],
@@ -3644,12 +3644,13 @@
     },
     {
       "path": "src/ro-first-person-weapon.js",
-      "bytes": 11944,
-      "lines": 69,
+      "bytes": 15054,
+      "lines": 146,
       "localImports": [
         "shared/bonk-catalog.js",
         "shared/ro-equipped-weapon.js",
-        "src/ro-voxel-weapons.js"
+        "src/ro-voxel-weapons.js",
+        "src/ro-weapon-ghost.js"
       ],
       "externalImports": [
         "three"
@@ -3670,8 +3671,8 @@
     },
     {
       "path": "src/ro-ground-area-art.js",
-      "bytes": 10071,
-      "lines": 68,
+      "bytes": 10023,
+      "lines": 70,
       "localImports": [
         "shared/boss-patterns.js",
         "shared/ragnarok-jobs.js",
@@ -4621,12 +4622,12 @@
     },
     {
       "path": "src/ro-solid-hit-art.js",
-      "bytes": 8169,
-      "lines": 47,
+      "bytes": 5586,
+      "lines": 45,
       "localImports": [
         "shared/ro-attack-catalog.js",
         "shared/unit-body-shape.js",
-        "src/ro-melee-motion.js"
+        "src/ro-weapon-ghost.js"
       ],
       "externalImports": [
         "three"
@@ -4635,7 +4636,6 @@
         "RO_SOLID_HIT_BUDGET",
         "roSolidWeaponHandles",
         "roHitSparkParts",
-        "roWeaponStrokeParts",
         "createRoSolidHitArt"
       ],
       "budgets": [
@@ -4661,8 +4661,8 @@
     },
     {
       "path": "src/ro-thief-job-art.js",
-      "bytes": 8496,
-      "lines": 78,
+      "bytes": 8530,
+      "lines": 80,
       "localImports": [
         "src/ro-voxel-weapons.js"
       ],
@@ -4827,6 +4827,30 @@
       "externalImports": [],
       "exports": [
         "roWarningMarks"
+      ],
+      "budgets": []
+    },
+    {
+      "path": "src/ro-weapon-ghost.js",
+      "bytes": 7098,
+      "lines": 149,
+      "localImports": [
+        "shared/ro-attack-catalog.js",
+        "src/ro-voxel-weapons.js"
+      ],
+      "externalImports": [
+        "three"
+      ],
+      "exports": [
+        "RO_WEAPON_GHOST_LIMIT",
+        "roWeaponGhostTail",
+        "roWeaponGhostAlpha",
+        "roWeaponGhostRelease",
+        "isRoWeaponGhostAttack",
+        "collectRoWeaponAttacks",
+        "roWeaponGhostSections",
+        "roWeaponGhostAttachments",
+        "createRoWorldWeaponGhosts"
       ],
       "budgets": []
     },
@@ -5582,8 +5606,8 @@
     },
     {
       "path": "src/view.js",
-      "bytes": 110183,
-      "lines": 392,
+      "bytes": 112882,
+      "lines": 434,
       "localImports": [
         "shared/arena-size.js",
         "shared/bloody-battlefield.js",
@@ -5595,6 +5619,7 @@
         "shared/line-team-rules.js",
         "shared/phase-killer-world.js",
         "shared/ro-mage-spells.js",
+        "shared/ro-manual-aim.js",
         "shared/ro-rolling-cutter.js",
         "shared/shops.js",
         "shared/teams.js",
@@ -5687,6 +5712,7 @@
         "src/ro-rolling-cutter-art.js",
         "src/ro-scattering-plane.js",
         "src/ro-slam-art.js",
+        "src/ro-weapon-ghost.js",
         "src/ro-weapon-rig.js",
         "src/rts-selection.js",
         "src/rts-target-feedback.js",
@@ -6328,8 +6354,8 @@
     },
     {
       "path": "shared/bonk.js",
-      "bytes": 83543,
-      "lines": 233,
+      "bytes": 84303,
+      "lines": 247,
       "localImports": [
         "shared/bonk-catalog.js",
         "shared/bonk-level.js",
@@ -8239,8 +8265,8 @@
     },
     {
       "path": "shared/ro-difficulty.js",
-      "bytes": 1291,
-      "lines": 18,
+      "bytes": 1401,
+      "lines": 20,
       "localImports": [],
       "externalImports": [],
       "exports": [
@@ -9234,8 +9260,8 @@
     },
     {
       "path": "shared/ro-survivor-balance.js",
-      "bytes": 2255,
-      "lines": 16,
+      "bytes": 3126,
+      "lines": 29,
       "localImports": [
         "shared/dungeon-catalog.js",
         "shared/ragnarok-habitats.js",
@@ -14179,7 +14205,7 @@
     },
     {
       "path": "tests/ro-beginner-field.test.js",
-      "bytes": 3387,
+      "bytes": 3371,
       "lines": 18,
       "localImports": [
         "shared/ragnarok-jobs.js",
@@ -14851,8 +14877,8 @@
     },
     {
       "path": "tests/ro-faceted-geometry.test.js",
-      "bytes": 8251,
-      "lines": 60,
+      "bytes": 9079,
+      "lines": 79,
       "localImports": [
         "src/ro-faceted-geometry.js",
         "src/voxel-shell.js"
@@ -15016,12 +15042,13 @@
     },
     {
       "path": "tests/ro-ground-area-art.test.js",
-      "bytes": 6281,
-      "lines": 42,
+      "bytes": 6839,
+      "lines": 52,
       "localImports": [
         "shared/bonk-level.js",
         "shared/boss-patterns.js",
         "shared/ro-mvp-encounters.js",
+        "src/ro-attack-art.js",
         "src/ro-ground-area-art.js"
       ],
       "externalImports": [
@@ -15388,8 +15415,8 @@
     },
     {
       "path": "tests/ro-mvp-pressure.test.js",
-      "bytes": 4009,
-      "lines": 37,
+      "bytes": 5833,
+      "lines": 71,
       "localImports": [
         "shared/ro-difficulty.js",
         "shared/ro-mvp-pressure.js",
@@ -16110,11 +16137,10 @@
     },
     {
       "path": "tests/ro-solid-hit-art.test.js",
-      "bytes": 5449,
-      "lines": 32,
+      "bytes": 3131,
+      "lines": 46,
       "localImports": [
         "shared/ragnarok-equipment.js",
-        "shared/ro-attack-catalog.js",
         "src/ro-attack-art.js",
         "src/ro-solid-hit-art.js"
       ],
