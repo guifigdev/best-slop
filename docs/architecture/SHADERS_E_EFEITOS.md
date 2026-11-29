@@ -116,4 +116,4 @@ Uma matriz de instância ocupa 64 bytes. Reenviar 4.096 matrizes a 60 Hz represe
 
 Melhorar o visual não exige aumentar tudo. Trajetória correta, contato, silhueta e timing costumam valer mais que uma nuvem maior de partículas. O plano de desempenho protege esses elementos e reduz primeiro trabalho redundante/invisível.
 
-O rastro da espada cobre a lâmina inteira em poses espaçadas ao longo do golpe e perde opacidade durante a recuperação. As duas câmeras usam seus lotes já existentes. Equipamento no chão mantém o ícone e recebe apenas um halo pequeno junto ao solo. O brilho das cartas continua indicando raridade, concentrado perto da carta.
+O rastro da espada cobre a lâmina inteira em poses espaçadas ao longo do golpe e perde opacidade durante a recuperação. As duas câmeras usam seus lotes já existentes. Equipamentos no chão usam os ícones. As cartas indicam raridade no próprio modelo e no rótulo. Baús e altares têm um halo baixo e discreto, com indicação de interação ao aproximar.
