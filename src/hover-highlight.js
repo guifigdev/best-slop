@@ -34,7 +34,7 @@ export function createHoverHighlight({root,body,legs=[],ringGeometry}){
  let disposed=false;
  return{
   meshes:sources,
-  update({visible=false,relation='enemy',groundY=.245,radius=1.22,showRing=true}={}){if(disposed)return;const color=HOVER_COLORS[relation]??HOVER_COLORS.enemy;material.color.setHex(color);ringMaterial.color.setHex(color);ring.position.y=groundY;ring.scale.setScalar(Number.isFinite(radius)&&radius>0?radius:1.22);ring.visible=visible&&showRing;for(const outline of outlines)outline.visible=visible;},
+  update({visible=false,relation='enemy',groundY=.245,radius=1.22,showRing=true,showOutline=true}={}){if(disposed)return;const color=HOVER_COLORS[relation]??HOVER_COLORS.enemy;material.color.setHex(color);ringMaterial.color.setHex(color);ring.position.y=groundY;ring.scale.setScalar(Number.isFinite(radius)&&radius>0?radius:1.22);ring.visible=visible&&showRing;for(const outline of outlines)outline.visible=visible&&showOutline;},
   dispose(){if(disposed)return;disposed=true;for(const outline of outlines)outline.removeFromParent();ring.removeFromParent();material.dispose();ringMaterial.dispose();if(ownedGeometry)geometry.dispose();}
  };
 }

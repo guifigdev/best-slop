@@ -54,3 +54,25 @@ test('DEX and INT shorten only variable casting, no damage or SP is applied unti
  const skill=RO_SKILLS.fireball,base=roSkillCastTime(skill,1,{attributes:{dex:1,int:1}}),dex=roSkillCastTime(skill,1,{attributes:{dex:90,int:1}}),int=roSkillCastTime(skill,1,{attributes:{dex:1,int:90}});assert.ok(dex.total<base.total&&int.total<base.total);assert.equal(base.fixed,.2);assert.equal(dex.fixed,.2);assert.equal(roSkillCastTime({key:'basic'},1,{}).total,0);
  const {g,u}=setup('archmage');u.bonkBuild.weapons={fireball:1};u.bonkSkillSlots=['fireball',null,null,null];const e=enemy(g,0,7);u.mana=30;g.tick(.05);assert.ok(u.roCasting);assert.equal(e.hp,1e5);assert.equal(g.bonk.projectiles.length,0);assert.ok(u.mana>=30);assert.ok(g.command('p',{type:'bkDash'}));assert.equal(u.roCasting,undefined);assert.ok(u.mana>=30);
 });
+
+test('an aimed crowd member turns red in the shared draw and restores its colour when the aim moves',()=>{
+ const scene=new T.Scene(),geometry=new T.BoxGeometry(),material=new T.MeshLambertMaterial();
+ const batch=createRoCrowdBatches(scene),actors=Array.from({length:2},()=>{
+  const root=new T.Group(),body=new T.Group();
+  body.add(new T.Mesh(geometry,material));root.add(body);
+  return{root,body,legs:[]};
+ });
+ assert.equal(batch.update(actors,actors[0]),true);
+ assert.equal(batch.stats().drawCalls,1);
+ const mesh=scene.children[0],color=new T.Color();
+ mesh.getColorAt(0,color);assert.equal(color.getHex(),0xff7065);
+ mesh.getColorAt(1,color);assert.equal(color.getHex(),0xffffff);
+ batch.restore();
+ assert.equal(batch.update(actors,actors[1]),true);
+ mesh.getColorAt(0,color);assert.equal(color.getHex(),0xffffff);
+ mesh.getColorAt(1,color);assert.equal(color.getHex(),0xff7065);
+ batch.restore();
+ assert.equal(batch.update(actors),false);
+ mesh.getColorAt(1,color);assert.equal(color.getHex(),0xffffff);
+ mesh.dispose();material.dispose();geometry.dispose();
+});
