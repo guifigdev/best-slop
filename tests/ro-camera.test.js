@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {RO_CAMERA_DEFAULT_ELEVATION,roCameraAimHeight,roCameraDistance,roLeftDragCamera,roCameraDamp,roFirstPersonPose,roHeroVisualFacing,roMouseAimYaw,roForwardAimPoint} from '../src/ro-camera.js';
+import {RO_CAMERA_DEFAULT_ELEVATION,roCameraAimHeight,roCameraDistance,roCameraDamp,roFirstPersonPose,roHeroVisualFacing,roMouseAimYaw,roForwardAimPoint} from '../src/ro-camera.js';
+import {createCameraGestures} from '../src/camera-input.js';
 import {roVisualPanelMarkup} from '../src/ro-visual-panel.js';
 
 test('ordinary Ragnarok framing exposes sky and preserves the hero, nearby floor and attack footprint across zoom and aspect ratios',()=>{
@@ -16,8 +17,13 @@ test('ordinary Ragnarok framing exposes sky and preserves the hero, nearby floor
  for(const bad of [NaN,Infinity,undefined])assert.ok(Number.isFinite(roCameraAimHeight(bad)));
 });
 
-test('left dragging becomes a camera gesture only when all active non-mount skills are AUTO and none is selected',()=>{
- const weapons=[{key:'basic',auto:true},{key:'firebolt',auto:true},{key:'riding',mount:true,auto:false},{key:'passive',kind:'passive',auto:false}];assert.equal(roLeftDragCamera(weapons),true);assert.equal(roLeftDragCamera(weapons,true),false);assert.equal(roLeftDragCamera([{key:'basic',auto:true},{key:'firebolt',auto:false}]),false);assert.equal(roLeftDragCamera([]),false);assert.equal(roLeftDragCamera([null,{mount:true,auto:false}]),false);
+test('third-person left click is reserved for combat, even with all skills on auto',()=>{
+ const moves=[],gestures=createCameraGestures({isCharacterOrbit:()=>true,onRotate:(...delta)=>moves.push(delta)});
+ const pointer={pointerType:'mouse',pointerId:1,clientX:50,clientY:50};
+ assert.equal(gestures.down({...pointer,button:0}),false);
+ assert.equal(gestures.down({...pointer,button:2}),true);
+ gestures.move({...pointer,clientX:71,clientY:53});
+ assert.deepEqual(moves,[[21,3]]);
 });
 
 test('camera damping converges without overshoot and is consistent across display rates',()=>{
@@ -26,7 +32,7 @@ test('camera damping converges without overshoot and is consistent across displa
 
 test('experimental first-person camera sits at the eyes and looks along the same horizontal direction as movement',()=>{
  for(const yaw of [0,.6,Math.PI]){const pose=roFirstPersonPose({x:4,z:7,ground:2,eyeHeight:2.3,yaw,pitch:0});assert.deepEqual(pose.position,{x:4,y:4.3,z:7});assert.ok(Math.abs((pose.look.x-pose.position.x)/18+Math.sin(yaw))<1e-10);assert.ok(Math.abs((pose.look.z-pose.position.z)/18+Math.cos(yaw))<1e-10);assert.equal(pose.look.y,pose.position.y);}const up=roFirstPersonPose({pitch:.5});assert.ok(up.look.y>up.position.y);
- const html=roVisualPanelMarkup({ragnarok:true,firstPerson:true});assert.match(html,/data-bk-first-person checked/);assert.match(html,/Primeira pessoa \(experimental\)/);assert.match(html,/Esc retorna/);assert.doesNotMatch(roVisualPanelMarkup(),/data-bk-first-person|data-bk-debug-zoom/);assert.match(roVisualPanelMarkup({debug:true,freeZoom:true}),/data-bk-debug-zoom checked/);
+ const html=roVisualPanelMarkup({ragnarok:true,firstPerson:true});assert.match(html,/data-bk-first-person checked/);assert.match(html,/Primeira pessoa \(experimental\)/);assert.match(html,/Esc para liberar/);assert.doesNotMatch(roVisualPanelMarkup(),/data-bk-first-person|data-bk-debug-zoom/);assert.match(roVisualPanelMarkup({debug:true,freeZoom:true}),/data-bk-debug-zoom checked/);
 });
 
 test('the hero looks at the mouse while moving, throughout attacks and after capture ends',()=>{

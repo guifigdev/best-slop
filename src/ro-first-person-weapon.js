@@ -119,10 +119,10 @@ export function createRoFirstPersonWeapon({scene}){
    if(poses.length>budget&&Math.floor(i*budget/poses.length)===Math.floor((i-1)*budget/poses.length))continue;
    const pose={...p,age,active:true,swing:Math.sin(age/p.duration*Math.PI),recoil:Math.exp(-age*10)},alpha=roWeaponGhostAlpha(lag,tail);
    grip(pose,camera,bob,magic);
-   for(const [x,y,z,w,h,d,tint] of main)box(x,y,z,w*1.36,h*1.04,d*1.44,tint,0,alpha);
+   for(const [x,y,z,w,h,d,tint] of main)box(x,y,z,w,h,d,tint,0,alpha);
    if(left.length){
     offhandGrip(pose,camera,bob,off);
-    for(const [x,y,z,w,h,d,tint] of left)box(x,y,z,w*1.36,h*1.04,d*1.44,tint,0,alpha);
+    for(const [x,y,z,w,h,d,tint] of left)box(x,y,z,w,h,d,tint,0,alpha);
    }
    ghostParts+=slices;
   }

@@ -6,6 +6,7 @@ import {roPhysicalAimTarget} from '../shared/ro-manual-aim.js';
 import {createRoEquipment} from '../shared/ragnarok-equipment.js';
 import {Game} from '../shared/simulation.js';
 import {RO_CAST_MOVE_MULTIPLIER,RO_BASE_MOVE_SPEED} from '../shared/ro-locomotion.js';
+import {RO_LINEAGES} from '../shared/ragnarok-jobs.js';
 import {bonkStats} from '../shared/bonk.js';
 import {roSkillCastTime} from '../shared/ro-skill-controls.js';
 import {BONK_WEAPONS} from '../shared/bonk-catalog.js';
@@ -154,5 +155,39 @@ test('a captured click sends the aim ray for the basic and the ground pointer fo
   ui.point({button:0,aimPressed:true,point:{x:2,z:3},directionalPoint:{x:9,z:10}});
   const cast=sent.find(c=>c.type==='bkCast');
   assert.deepEqual(cast,groundSkill?{type:'bkCast',key:'trap',x:2,z:3}:{type:'bkCast',key:'basic',x:9,z:10});
+ }
+});
+
+test('all lineages face and attack along the supplied aim through WASD, independently of the ground point',()=>{
+ for(const [lineage,definition] of Object.entries(RO_LINEAGES)){
+  for(const auto of [false,true]){
+   const {g,u}=arena();
+   Object.assign(u,{roLineage:lineage,x:111,z:0,bonkSkillAuto:{basic:auto}});
+   const front=enemy(g,u,0,definition.attack.kind==='projectile'?-5:-.9);
+   const behind=enemy(g,u,0,definition.attack.kind==='projectile'?8:.9);
+   const aim={x:113,z:0,yaw:Math.PI};
+   assert.ok(g.command('p',{type:'bkAim',active:true,tracking:true,...aim}),lineage);
+   assert.ok(g.command('p',{type:'bkMove',dx:-1,dz:0}));
+   if(!auto)assert.ok(g.command('p',{type:'bkCast',key:'basic',...aim}),lineage);
+   g.tick(.05);
+   const attack=g.effects.find(e=>e.type==='roAttack'&&e.skillKey==='basic');
+   assert.ok(attack,lineage);
+   near(Math.cos(u.facing),-1);
+   near(Math.cos(attack.direction),-1);
+   assert.ok(u.x<111,lineage);
+   assert.equal(behind.hp,1e8,lineage);
+   if(definition.attack.kind==='projectile'){
+    near(g.bonk.projectiles[0].dx,0);
+    near(g.bonk.projectiles[0].dz,-1);
+   }else assert.equal(attack.target,front.id,lineage);
+  }
+ }
+});
+
+test('the aim bearing is validated before the server applies it',()=>{
+ const {g,u}=arena();
+ for(const yaw of [NaN,Infinity,2*Math.PI,null,'0']){
+  assert.equal(g.command('p',{type:'bkAim',active:true,x:u.x,z:u.z,yaw}),false);
+  assert.equal(g.command('p',{type:'bkCast',key:'basic',x:u.x,z:u.z,yaw}),false);
  }
 });

@@ -57,7 +57,7 @@ O gerador lê alfa/paleta, encontra o eixo principal da silhueta, alinha o compr
 
 Pré-requisitos do gerador: Node acessível ao Python, Pillow, NumPy e os ícones de referência. Editar a saída gerada manualmente sem atualizar o processo perde a alteração na próxima geração.
 
-O personagem e a primeira pessoa devem usar a mesma identidade de arma. A chave de cache inclui a peça equipada. A animação de espada usa ombro/punho; a lança aponta para frente e estoca. O rastro usa o mesmo helper do ponto extremo da arma, evitando um arco decorativo solto. Primeiro revisar arma/pose; depois ajustar cor, largura e tempo do afterimage.
+O personagem e a primeira pessoa devem usar a mesma identidade de arma. A chave de cache inclui a peça equipada. A animação de espada usa ombro/punho; a lança aponta para frente e estoca. O rastro usa o mesmo helper do ponto extremo da arma, evitando um arco decorativo solto. As imagens residuais da arma duram até 170 ms e usam até 18 caixas por personagem.
 
 ## Cenários e terreno
 
@@ -104,3 +104,7 @@ Testes de arrays finitos, budgets, cache e dispose são necessários. O julgamen
 As patas são pequenas partes esculpidas na malha do corpo. A conversão facetada conserva as dimensões aplicadas à geometria, inclusive em malhas animadas. Ao morrer, Fabre e Luneto perdem o corpo em até 0,25 s, com voxels se soltando durante a inclinação. O perfil de colisão segue o catálogo físico já existente.
 
 O chanfro de modelos voxel usa a geometria de cada escultura. Arestas e vértices em contato com outro bloco ficam quadrados. Lotes de caixas de cenário sem informação de vizinhança mantêm a geometria original. A copa usa os próprios voxels para determinar as arestas livres e continua instanciada.
+
+## Mira e câmera em Ragnabonk
+
+A terceira pessoa usa o cursor livre no cenário. O botão esquerdo ataca e o direito gira a câmera quando arrastado. A primeira pessoa captura o mouse para usar a mira central. Os ataques direcionais recebem o ângulo horizontal da mira e magias de chão usam o ponto escolhido.

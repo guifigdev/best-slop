@@ -21,7 +21,8 @@ export function stepRoMotion(map,u,elapsed,dt,speed=u.speed){
  moveRoActor(map,u,motion.dx,motion.dz,dt,motion.speed*(dash?2.9:1));
  if(u.roManualAim?.until>elapsed){
   const dx=u.roManualAim.x-u.x,dz=u.roManualAim.z-u.z;
-  if(Math.hypot(dx,dz)>.10)u.facing=Math.atan2(dx,dz);
+  if(Number.isFinite(u.roManualAim.yaw))u.facing=u.roManualAim.yaw;
+  else if(Math.hypot(dx,dz)>.10)u.facing=Math.atan2(dx,dz);
  }
  if(u.roIceMotion){if(Math.abs(u.x-beforeX)<1e-7)u.roIceMotion.x=0;if(Math.abs(u.z-beforeZ)<1e-7)u.roIceMotion.z=0;}
 }

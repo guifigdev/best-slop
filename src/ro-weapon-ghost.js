@@ -2,9 +2,9 @@ import * as T from 'three';
 import {roAttackProfile} from '../shared/ro-attack-catalog.js';
 import {roHeldWeaponKey} from './ro-voxel-weapons.js';
 
-export const RO_WEAPON_GHOST_LIMIT=32;
-export const roWeaponGhostTail=duration=>Math.max(.32,duration*.94);
-export const roWeaponGhostAlpha=(elapsed,tail)=>.86*Math.max(0,1-elapsed/tail)**1.25;
+export const RO_WEAPON_GHOST_LIMIT=18;
+export const roWeaponGhostTail=duration=>Math.min(.17,Math.max(.10,duration*.44));
+export const roWeaponGhostAlpha=(elapsed,tail)=>.27*Math.max(0,1-elapsed/tail)**1.25;
 const SLICES=6;
 const validAction=action=>!['mount','passive','dash'].includes(action.attackKind);
 
@@ -83,7 +83,7 @@ const moved=(old,current)=>current.some((matrix,i)=>{
  const last=old[i].elements;
  return matrix.elements.some((v,j)=>Math.abs(v-last[j])>.012);
 });
-const TAIL=.38,SAMPLE=.040;
+const SAMPLE=.055;
 
 // This path samples the visible weapon nodes after the actor's pose, allowing
 // thrusts, bows, staves and paired items to follow their own animation.
@@ -109,7 +109,8 @@ export function createRoWorldWeaponGhosts(maxActors){
    if(!action||action.weaponKey&&action.weaponKey!==roHeldWeaponKey(unit))continue;
    const profile=roAttackProfile(action,unit);
    const age=time-action.time;
-   if(age>profile.duration+TAIL)continue;
+   const tail=roWeaponGhostTail(profile.duration);
+   if(age>profile.duration+tail)continue;
    sources.add(unit.id);
    let row=records.get(unit.id);
    if(!row||row.held!==held){
@@ -117,7 +118,7 @@ export function createRoWorldWeaponGhosts(maxActors){
     row={held,frames:[],limit:Math.max(1,Math.floor(RO_WEAPON_GHOST_LIMIT/sections))};
     records.set(unit.id,row);
    }
-   while(row.frames.length&&time-row.frames[0].time>=TAIL)row.frames.shift();
+   while(row.frames.length&&time-row.frames[0].time>=tail)row.frames.shift();
    const previous=row.frames.at(-1);
    const current=held.map(({node})=>{node.updateWorldMatrix(true,false);return node.matrixWorld;});
    if(age<=profile.duration&&(!previous||time-previous.time>=SAMPLE)){
@@ -130,14 +131,14 @@ export function createRoWorldWeaponGhosts(maxActors){
    for(const frame of row.frames){
     const elapsed=time-frame.time;
     if(elapsed<.015||!moved(frame.matrices,current))continue;
-    const alpha=roWeaponGhostAlpha(elapsed,TAIL);
+    const alpha=roWeaponGhostAlpha(elapsed,tail);
     for(const [j,{sections}] of held.entries()){
      const matrix=frame.matrices[j];
      matrix.decompose(position,rotation,size);
      const up=axis.set(0,1,0).applyQuaternion(rotation).toArray(),right=side.set(1,0,0).applyQuaternion(rotation).toArray();
      for(const [x,y,z,w,h,d,color] of sections){
       position.set(x,y,z).applyMatrix4(matrix);
-      emit([position.x,position.y,position.z,w*size.x*1.37,h*size.y*1.06,d*size.z*1.44,color,alpha,up,right]);
+      emit([position.x,position.y,position.z,w*size.x,h*size.y,d*size.z,color,alpha,up,right]);
      }
     }
    }

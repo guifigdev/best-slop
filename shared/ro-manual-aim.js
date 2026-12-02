@@ -7,12 +7,15 @@ export const roIsDirectionalAttack=weapon=>CURSOR_ATTACKS.has(weapon?.kind);
 export const roSkillAim=(weapon,aim)=>aim?.tracking&&!roIsDirectionalAttack(weapon)?null:aim;
 export function validateRoManualAim(game,unit,value){
  if(!value||!Number.isFinite(value.x)||!Number.isFinite(value.z)||Math.abs(value.x)>115||Math.abs(value.z)>115)return null;
+ const {yaw}=value;
+ if(yaw!==undefined&&(!Number.isFinite(yaw)||Math.abs(yaw)>Math.PI))return null;
  const tracking=value.type==='bkAim'&&value.tracking===true,target=tracking?undefined:value.target;
  if(target!==undefined&&(!Number.isSafeInteger(target)||!game.units.some(e=>e.id===target&&e.bonkEnemy&&e.alive)))return null;
- return{x:value.x,z:value.z,...(tracking?{tracking:true}:target!==undefined?{target}:{})};
+ return{x:value.x,z:value.z,...(yaw!==undefined?{yaw}:{}),...(tracking?{tracking:true}:target!==undefined?{target}:{})};
 }
 export const activeRoManualAim=(game,unit)=>unit?.roManualAim?.until>(game?.bonk?.elapsed||0)?unit.roManualAim:null;
 export function roManualAimPoint(unit,aim,range){
+ if(Number.isFinite(aim.yaw))return{x:unit.x+Math.sin(aim.yaw)*range,z:unit.z+Math.cos(aim.yaw)*range};
  const dx=aim.x-unit.x,dz=aim.z-unit.z,length=Math.hypot(dx,dz);if(length<.001)return{x:unit.x+Math.sin(unit.facing||0)*range,z:unit.z+Math.cos(unit.facing||0)*range};
  const distance=Math.min(range,length);return{x:unit.x+dx/length*distance,z:unit.z+dz/length*distance};
 }
@@ -25,7 +28,7 @@ export function roAimTarget(unit,targets,aim,range){
 export function roAimContactTarget(unit,targets,aim,range,eligible,clear){
  const selected=aim.target===undefined?null:targets.find(e=>e.id===aim.target);
  if(selected)return selected;
- const dx=aim.x-unit.x,dz=aim.z-unit.z,length=Math.hypot(dx,dz);
+ const point=roManualAimPoint(unit,aim,range),dx=point.x-unit.x,dz=point.z-unit.z,length=Math.hypot(dx,dz);
  if(length<1e-5)return null;
  let target=null,nearest=Infinity;
  for(const enemy of targets){
@@ -40,7 +43,7 @@ export function roPhysicalAimTarget(unit,targets,aim,weapon,stats,map,visible){
  const melee=weapon?.kind==='slash',ranged=weapon?.kind==='projectile'&&weapon.element==='physical';
  if(!unit?.alive||!aim||weapon?.key!=='basic'||!melee&&!ranged)return null;
  const reach=roSkillTargetRange(weapon,stats);
- if(reach<=0||Math.hypot(aim.x-unit.x,aim.z-unit.z)<.10)return null;
+ if(reach<=0||!Number.isFinite(aim.yaw)&&Math.hypot(aim.x-unit.x,aim.z-unit.z)<.10)return null;
  return roAimContactTarget(unit,targets,aim,reach,
   enemy=>enemy.bonkEnemy&&enemy.alive&&(!visible||visible(enemy)),
   enemy=>unitBodyGap(enemy,unit)<=reach&&bonkSegmentClear(map,unit,melee?unitBodyStrikePoint(enemy,unit):enemy));
